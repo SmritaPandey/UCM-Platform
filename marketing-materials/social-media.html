@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QShield AI — Social Media Assets</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #050810; --surface: #111827; --surface-2: #1a1f36;
+      --primary: #3b82f6; --accent: #8b5cf6; --success: #22c55e;
+      --text: #f1f5f9; --text-2: #94a3b8; --text-3: #64748b;
+      --border: rgba(148,163,184,0.15);
+      --gradient: linear-gradient(135deg, #3b82f6, #8b5cf6);
+    }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); padding: 40px; }
+    h1 { font-family: 'Outfit'; font-size: 32px; font-weight: 800; text-align: center; margin-bottom: 8px; }
+    .page-subtitle { text-align: center; color: var(--text-2); font-size: 14px; margin-bottom: 48px; }
+    .asset-section { margin-bottom: 60px; }
+    .asset-title { font-family: 'Outfit'; font-size: 20px; font-weight: 700; margin-bottom: 6px; display: flex; align-items: center; gap: 10px; }
+    .asset-dims { font-size: 12px; color: var(--text-3); margin-bottom: 16px; }
+    .asset-frame { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; box-shadow: 0 0 40px rgba(0,0,0,0.4); }
+    .save-hint { font-size: 11px; color: var(--text-3); margin-top: 8px; font-style: italic; }
+
+    /* ===== LINKEDIN BANNER ===== */
+    .linkedin-banner { width: 1584px; height: 396px; background: linear-gradient(135deg, #0a0e1a 0%, #111827 40%, #1e3a8a 70%, #5b21b6 100%); position: relative; overflow: hidden; display: flex; align-items: center; padding: 0 80px; }
+    .linkedin-banner .bg-grid { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-image: radial-gradient(rgba(59,130,246,0.1) 1px, transparent 1px); background-size: 40px 40px; }
+    .linkedin-banner .glow { position: absolute; width: 500px; height: 500px; border-radius: 50%; background: radial-gradient(circle, rgba(59,130,246,0.2), transparent 70%); top: -200px; right: 100px; }
+    .linkedin-banner .glow-2 { position: absolute; width: 400px; height: 400px; border-radius: 50%; background: radial-gradient(circle, rgba(139,92,246,0.15), transparent 70%); bottom: -200px; left: 200px; }
+    .linkedin-banner .content { position: relative; z-index: 2; display: flex; align-items: center; gap: 40px; }
+    .linkedin-banner .logo-area img { height: 80px; border-radius: 16px; }
+    .linkedin-banner .text-area h2 { font-family: 'Outfit'; font-size: 40px; font-weight: 900; line-height: 1.1; }
+    .linkedin-banner .text-area h2 .g { background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .linkedin-banner .text-area p { font-size: 16px; color: var(--text-2); margin-top: 8px; }
+    .linkedin-banner .stats { display: flex; gap: 32px; margin-top: 16px; }
+    .linkedin-banner .stat-item { text-align: center; }
+    .linkedin-banner .stat-item .val { font-family: 'Outfit'; font-size: 24px; font-weight: 800; background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .linkedin-banner .stat-item .lbl { font-size: 9px; color: var(--text-3); text-transform: uppercase; letter-spacing: 1px; }
+    .linkedin-banner .right-visual { position: absolute; right: 60px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 8px; }
+    .linkedin-banner .badge { padding: 8px 18px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; font-size: 12px; color: var(--text-2); font-weight: 500; backdrop-filter: blur(5px); }
+
+    /* ===== LINKEDIN POST ===== */
+    .linkedin-post { width: 1200px; height: 1200px; background: linear-gradient(180deg, #0a0e1a 0%, #111827 100%); position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 80px; }
+    .linkedin-post .glow { position: absolute; width: 600px; height: 600px; border-radius: 50%; background: radial-gradient(circle, rgba(59,130,246,0.15), transparent 70%); top: -200px; right: -100px; }
+    .linkedin-post .content { position: relative; z-index: 2; }
+    .linkedin-post .badge { display: inline-block; padding: 6px 16px; background: rgba(59,130,246,0.1); border: 1px solid rgba(59,130,246,0.3); border-radius: 50px; font-size: 13px; color: var(--primary); font-weight: 600; margin-bottom: 24px; }
+    .linkedin-post img { height: 90px; border-radius: 18px; margin-bottom: 28px; }
+    .linkedin-post h2 { font-family: 'Outfit'; font-size: 52px; font-weight: 900; line-height: 1.1; margin-bottom: 20px; }
+    .linkedin-post h2 .g { background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .linkedin-post p { font-size: 20px; color: var(--text-2); max-width: 800px; line-height: 1.6; margin-bottom: 36px; }
+    .linkedin-post .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 36px; width: 100%; }
+    .linkedin-post .feat { background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+    .linkedin-post .feat .icon { font-size: 28px; margin-bottom: 6px; }
+    .linkedin-post .feat .name { font-size: 14px; font-weight: 700; }
+    .linkedin-post .cta-btn { display: inline-block; padding: 14px 40px; background: var(--gradient); border-radius: 10px; font-size: 16px; font-weight: 700; color: #fff; }
+
+    /* ===== TWITTER BANNER ===== */
+    .twitter-banner { width: 1500px; height: 500px; background: linear-gradient(135deg, #0a0e1a, #1e3a8a 60%, #5b21b6); position: relative; overflow: hidden; display: flex; align-items: center; padding: 0 80px; }
+    .twitter-banner .glow { position: absolute; width: 600px; height: 600px; border-radius: 50%; background: radial-gradient(circle, rgba(59,130,246,0.25), transparent 70%); top: -200px; left: 50%; transform: translateX(-50%); }
+    .twitter-banner .content { position: relative; z-index: 2; display: flex; align-items: center; gap: 50px; width: 100%; }
+    .twitter-banner .left { flex: 1; }
+    .twitter-banner .left img { height: 70px; border-radius: 14px; margin-bottom: 16px; }
+    .twitter-banner .left h2 { font-family: 'Outfit'; font-size: 44px; font-weight: 900; line-height: 1.1; }
+    .twitter-banner .left h2 .g { background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .twitter-banner .left p { font-size: 16px; color: var(--text-2); margin-top: 10px; }
+    .twitter-banner .right { display: flex; gap: 16px; }
+    .twitter-banner .stat-box { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 20px 24px; text-align: center; backdrop-filter: blur(5px); }
+    .twitter-banner .stat-box .val { font-family: 'Outfit'; font-size: 28px; font-weight: 800; background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .twitter-banner .stat-box .lbl { font-size: 10px; color: var(--text-3); text-transform: uppercase; letter-spacing: 1px; }
+
+    /* ===== TWITTER POST ===== */
+    .twitter-post { width: 1200px; height: 675px; background: linear-gradient(135deg, #0a0e1a, #111827); position: relative; overflow: hidden; display: flex; align-items: center; padding: 50px 60px; }
+    .twitter-post .glow { position: absolute; width: 500px; height: 500px; border-radius: 50%; background: radial-gradient(circle, rgba(139,92,246,0.15), transparent 70%); bottom: -200px; right: -100px; }
+    .twitter-post .content { position: relative; z-index: 2; display: flex; align-items: center; gap: 40px; width: 100%; }
+    .twitter-post .left { flex: 1; }
+    .twitter-post .left .badge { display: inline-block; padding: 5px 12px; background: rgba(59,130,246,0.1); border: 1px solid rgba(59,130,246,0.3); border-radius: 50px; font-size: 11px; color: var(--primary); font-weight: 600; margin-bottom: 14px; }
+    .twitter-post .left h2 { font-family: 'Outfit'; font-size: 36px; font-weight: 800; line-height: 1.2; }
+    .twitter-post .left h2 .g { background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .twitter-post .left p { font-size: 14px; color: var(--text-2); margin-top: 10px; line-height: 1.6; }
+    .twitter-post .left .tags { margin-top: 16px; font-size: 13px; color: var(--primary); }
+    .twitter-post .right { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .twitter-post .right .feat { background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 10px; padding: 14px; text-align: center; }
+    .twitter-post .right .feat .icon { font-size: 24px; margin-bottom: 4px; }
+    .twitter-post .right .feat .name { font-size: 11px; font-weight: 600; }
+
+    /* ===== INSTAGRAM POST ===== */
+    .instagram-post { width: 1080px; height: 1080px; background: linear-gradient(165deg, #0a0e1a 0%, #111827 50%, #1e3a8a 100%); position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 60px; }
+    .instagram-post .glow-t { position: absolute; width: 500px; height: 500px; border-radius: 50%; background: radial-gradient(circle, rgba(59,130,246,0.2), transparent 70%); top: -200px; right: -100px; }
+    .instagram-post .glow-b { position: absolute; width: 400px; height: 400px; border-radius: 50%; background: radial-gradient(circle, rgba(139,92,246,0.15), transparent 70%); bottom: -150px; left: -50px; }
+    .instagram-post .content { position: relative; z-index: 2; }
+    .instagram-post img { height: 80px; border-radius: 16px; margin-bottom: 24px; }
+    .instagram-post h2 { font-family: 'Outfit'; font-size: 46px; font-weight: 900; line-height: 1.1; margin-bottom: 16px; }
+    .instagram-post h2 .g { background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .instagram-post p { font-size: 18px; color: var(--text-2); max-width: 700px; line-height: 1.5; margin-bottom: 32px; }
+    .instagram-post .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 32px; width: 100%; }
+    .instagram-post .grid .item { background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 12px; padding: 18px 12px; }
+    .instagram-post .grid .item .icon { font-size: 28px; margin-bottom: 6px; }
+    .instagram-post .grid .item .name { font-size: 13px; font-weight: 700; }
+    .instagram-post .grid .item .desc { font-size: 10px; color: var(--text-3); margin-top: 4px; }
+    .instagram-post .cta { display: inline-block; padding: 14px 40px; background: var(--gradient); border-radius: 12px; font-size: 16px; font-weight: 700; color: #fff; }
+    .instagram-post .handle { margin-top: 20px; font-size: 14px; color: var(--text-3); }
+
+    /* Scale for screen */
+    .scale-wrapper { transform-origin: top left; }
+    .scale-50 { transform: scale(0.5); margin-bottom: -50%; }
+    .scale-45 { transform: scale(0.45); }
+  </style>
+</head>
+<body>
+
+<h1>QShield AI — Social Media Assets</h1>
+<p class="page-subtitle">Right-click any template → "Save image as..." or take a screenshot at actual dimensions</p>
+
+<!-- LINKEDIN BANNER -->
+<div class="asset-section">
+  <div class="asset-title">📎 LinkedIn Company Banner</div>
+  <div class="asset-dims">1584 × 396 px</div>
+  <div class="asset-frame" style="max-width:100%;overflow-x:auto;">
+    <div class="linkedin-banner">
+      <div class="bg-grid"></div>
+      <div class="glow"></div>
+      <div class="glow-2"></div>
+      <div class="content">
+        <div class="logo-area"><img src="logo.png" alt="QShield AI" /></div>
+        <div class="text-area">
+          <h2><span class="g">Quantum-Safe</span> AI-Powered<br/>Compliance Platform</h2>
+          <p>India's First DPDP Act 2023 Compliance Solution</p>
+          <div class="stats">
+            <div class="stat-item"><div class="val">19+</div><div class="lbl">Sectors</div></div>
+            <div class="stat-item"><div class="val">23</div><div class="lbl">Languages</div></div>
+            <div class="stat-item"><div class="val">100%</div><div class="lbl">Compliant</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="right-visual">
+        <div class="badge">🛡️ Consent Management</div>
+        <div class="badge">🤖 RAG AI Assistant</div>
+        <div class="badge">🔒 Quantum-Safe Crypto</div>
+        <div class="badge">📊 GRC & Risk Engine</div>
+      </div>
+    </div>
+  </div>
+  <div class="save-hint">ℹ️ Scroll horizontally to see full banner. Screenshot at 1584×396 for LinkedIn.</div>
+</div>
+
+<!-- LINKEDIN POST -->
+<div class="asset-section">
+  <div class="asset-title">📎 LinkedIn Post — Feature Announcement</div>
+  <div class="asset-dims">1200 × 1200 px (shown at 50% scale)</div>
+  <div class="asset-frame" style="max-width:600px;">
+    <div class="scale-wrapper scale-50">
+      <div class="linkedin-post">
+        <div class="glow"></div>
+        <div class="content">
+          <div class="badge">🚀 New Platform Launch</div>
+          <img src="logo.png" alt="QShield AI" />
+          <h2>Introducing<br/><span class="g">QShield AI</span></h2>
+          <p>India's first quantum-safe, AI-powered DPDP Act 2023 compliance platform for all 19 regulated sectors</p>
+          <div class="features">
+            <div class="feat"><div class="icon">🛡️</div><div class="name">Consent Lifecycle</div></div>
+            <div class="feat"><div class="icon">🤖</div><div class="name">RAG AI Assistant</div></div>
+            <div class="feat"><div class="icon">📊</div><div class="name">Risk & GRC</div></div>
+            <div class="feat"><div class="icon">🎤</div><div class="name">Voice Consent</div></div>
+            <div class="feat"><div class="icon">🔒</div><div class="name">Quantum-Safe</div></div>
+            <div class="feat"><div class="icon">🌐</div><div class="name">22+ Languages</div></div>
+          </div>
+          <div class="cta-btn">🚀 Request a Demo Today</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TWITTER BANNER -->
+<div class="asset-section">
+  <div class="asset-title">🐦 Twitter/X Header Banner</div>
+  <div class="asset-dims">1500 × 500 px</div>
+  <div class="asset-frame" style="max-width:100%;overflow-x:auto;">
+    <div class="twitter-banner">
+      <div class="glow"></div>
+      <div class="content">
+        <div class="left">
+          <img src="logo.png" alt="QShield AI" />
+          <h2><span class="g">QShield AI</span><br/>Quantum-Safe Compliance</h2>
+          <p>AI-Powered DPDP Act 2023 Platform for Enterprise India</p>
+        </div>
+        <div class="right">
+          <div class="stat-box"><div class="val">19+</div><div class="lbl">Sectors</div></div>
+          <div class="stat-box"><div class="val">23</div><div class="lbl">Languages</div></div>
+          <div class="stat-box"><div class="val">100%</div><div class="lbl">DPDP</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="save-hint">ℹ️ Scroll horizontally to see full banner. Screenshot at 1500×500 for Twitter/X.</div>
+</div>
+
+<!-- TWITTER POST -->
+<div class="asset-section">
+  <div class="asset-title">🐦 Twitter/X Post Card</div>
+  <div class="asset-dims">1200 × 675 px</div>
+  <div class="asset-frame" style="max-width:100%;overflow-x:auto;">
+    <div class="twitter-post">
+      <div class="glow"></div>
+      <div class="content">
+        <div class="left">
+          <div class="badge">🛡️ Data Protection</div>
+          <h2>Is Your Org<br/><span class="g">DPDP Ready?</span></h2>
+          <p>QShield AI — India's first quantum-safe compliance platform covering all 19 regulated sectors. AI-powered. Enterprise-grade.</p>
+          <div class="tags">#QShieldAI #DPDP #DataPrivacy #AI #QuantumSafe #Compliance</div>
+        </div>
+        <div class="right">
+          <div class="feat"><div class="icon">🛡️</div><div class="name">Consent</div></div>
+          <div class="feat"><div class="icon">🤖</div><div class="name">RAG AI</div></div>
+          <div class="feat"><div class="icon">🔒</div><div class="name">Quantum</div></div>
+          <div class="feat"><div class="icon">📊</div><div class="name">GRC</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- INSTAGRAM POST -->
+<div class="asset-section">
+  <div class="asset-title">📸 Instagram Post</div>
+  <div class="asset-dims">1080 × 1080 px (shown at 50% scale)</div>
+  <div class="asset-frame" style="max-width:540px;">
+    <div class="scale-wrapper scale-50">
+      <div class="instagram-post">
+        <div class="glow-t"></div>
+        <div class="glow-b"></div>
+        <div class="content">
+          <img src="logo.png" alt="QShield AI" />
+          <h2><span class="g">Quantum-Safe</span><br/>Compliance Platform</h2>
+          <p>India's #1 AI-powered DPDP Act 2023 solution for enterprise data protection</p>
+          <div class="grid">
+            <div class="item"><div class="icon">🛡️</div><div class="name">Consent</div><div class="desc">Multi-mode capture</div></div>
+            <div class="item"><div class="icon">🤖</div><div class="name">AI Assistant</div><div class="desc">RAG-powered</div></div>
+            <div class="item"><div class="icon">📊</div><div class="name">GRC Engine</div><div class="desc">Risk management</div></div>
+            <div class="item"><div class="icon">🎤</div><div class="name">Voice</div><div class="desc">22 languages</div></div>
+            <div class="item"><div class="icon">🔒</div><div class="name">Quantum-Safe</div><div class="desc">PQC ready</div></div>
+            <div class="item"><div class="icon">🌐</div><div class="name">Multilingual</div><div class="desc">23+ languages</div></div>
+          </div>
+          <div class="cta">🚀 www.qshield.ai</div>
+          <div class="handle">@qshieldai</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UCM Platform — Marketing Brochure</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:#0a0e1a;color:#f0f4ff;line-height:1.7;overflow-x:hidden}
+.page{max-width:960px;margin:0 auto}
+/* Hero */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 32px;background:radial-gradient(ellipse at 50% 0%,rgba(59,130,246,0.15) 0%,transparent 50%),radial-gradient(ellipse at 80% 80%,rgba(139,92,246,0.1) 0%,transparent 40%);position:relative}
+.hero::before{content:'';position:absolute;top:0;left:0;right:0;height:100%;background:url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h60v60H0z' fill='none'/%3E%3Cpath d='M30 0v60M0 30h60' stroke='rgba(255,255,255,0.02)' stroke-width='1'/%3E%3C/svg%3E");opacity:0.5}
+.hero h1{font-family:'Outfit',sans-serif;font-size:56px;font-weight:800;background:linear-gradient(135deg,#3b82f6,#8b5cf6,#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:16px;position:relative;z-index:1;animation:fadeUp 0.8s ease}
+.hero .sub{font-size:20px;color:#94a3c8;max-width:600px;position:relative;z-index:1;animation:fadeUp 1s ease}
+.hero .cta{margin-top:32px;display:flex;gap:16px;position:relative;z-index:1;animation:fadeUp 1.2s ease}
+.cta-btn{padding:14px 32px;border-radius:12px;font-size:15px;font-weight:700;border:none;cursor:pointer;transition:all 0.3s}
+.cta-primary{background:linear-gradient(135deg,#3b82f6,#8b5cf6);color:#fff;box-shadow:0 0 30px rgba(59,130,246,0.3)}
+.cta-primary:hover{transform:translateY(-3px);box-shadow:0 0 40px rgba(59,130,246,0.5)}
+.cta-secondary{background:rgba(255,255,255,0.05);color:#f0f4ff;border:1px solid rgba(255,255,255,0.1)}
+.cta-secondary:hover{background:rgba(255,255,255,0.1)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+/* Sections */
+.section{padding:80px 32px}
+.section-title{font-family:'Outfit',sans-serif;font-size:36px;font-weight:800;text-align:center;margin-bottom:12px}
+.section-subtitle{text-align:center;color:#5b6a8a;font-size:15px;max-width:600px;margin:0 auto 48px}
+/* Feature Grid */
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.feature{background:#151d35;border:1px solid rgba(255,255,255,0.06);border-radius:16px;padding:28px;transition:all 0.3s;position:relative;overflow:hidden}
+.feature::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#3b82f6,#8b5cf6);opacity:0;transition:opacity 0.3s}
+.feature:hover{border-color:rgba(59,130,246,0.3);transform:translateY(-4px);box-shadow:0 16px 48px rgba(0,0,0,0.3)}
+.feature:hover::before{opacity:1}
+.feature .icon{font-size:32px;margin-bottom:14px}
+.feature h3{font-size:16px;font-weight:700;margin-bottom:8px}
+.feature p{font-size:13px;color:#5b6a8a;margin:0}
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:60px 32px;background:linear-gradient(180deg,rgba(59,130,246,0.04),transparent)}
+.stat{text-align:center;padding:24px}
+.stat .num{font-family:'Outfit',sans-serif;font-size:52px;font-weight:800;background:linear-gradient(135deg,#3b82f6,#8b5cf6);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.stat .label{font-size:13px;color:#5b6a8a;margin-top:6px}
+/* Sectors */
+.sectors{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:30px 0}
+.sector-tag{padding:8px 18px;background:#151d35;border:1px solid rgba(255,255,255,0.06);border-radius:8px;font-size:12px;font-weight:600;color:#94a3c8;transition:all 0.3s}
+.sector-tag:hover{border-color:rgba(59,130,246,0.3);color:#60a5fa}
+/* Trust Badges */
+.trust{display:flex;gap:24px;justify-content:center;flex-wrap:wrap;padding:40px 32px}
+.trust-badge{display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px 24px;background:#151d35;border:1px solid rgba(255,255,255,0.06);border-radius:14px;min-width:140px}
+.trust-badge .icon{font-size:28px}
+.trust-badge .name{font-size:12px;font-weight:700;color:#60a5fa}
+.trust-badge .desc{font-size:10px;color:#5b6a8a;text-align:center}
+/* CTA */
+.cta-section{text-align:center;padding:80px 32px;background:radial-gradient(ellipse at 50% 50%,rgba(139,92,246,0.1),transparent 60%)}
+.cta-section h2{font-family:'Outfit',sans-serif;font-size:32px;font-weight:800;margin-bottom:12px}
+.cta-section p{color:#5b6a8a;margin-bottom:24px;font-size:15px}
+/* Footer */
+.footer{text-align:center;padding:40px 32px;border-top:1px solid rgba(255,255,255,0.06);color:#5b6a8a;font-size:12px}
+@media(max-width:768px){.hero h1{font-size:32px}.features,.stats{grid-template-columns:1fr}.hero .cta{flex-direction:column}}
+@media print{body{background:#fff;color:#111}.hero h1,.section-title,.stat .num{-webkit-text-fill-color:initial;color:#111}p,.feature p,.stat .label{color:#555}.feature,.trust-badge,.sector-tag{background:#f9fafb;border-color:#e5e7eb}}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+<h1>UCM Platform</h1>
+<p class="sub">India's First Production-Grade Consent & Compliance Platform for the Digital Personal Data Protection Act 2023</p>
+<div class="cta">
+<button class="cta-btn cta-primary">🚀 Request Demo</button>
+<button class="cta-btn cta-secondary">📄 View Data Sheet</button>
+</div>
+</div>
+
+<!-- STATS -->
+<div class="page">
+<div class="stats">
+<div class="stat"><div class="num">25+</div><div class="label">Enterprise Modules</div></div>
+<div class="stat"><div class="num">19</div><div class="label">Regulated Sectors</div></div>
+<div class="stat"><div class="num">23</div><div class="label">Indian Languages</div></div>
+<div class="stat"><div class="num">0</div><div class="label">External Dependencies</div></div>
+</div>
+
+<!-- PROBLEM -->
+<div class="section">
+<div class="section-title">The Challenge</div>
+<div class="section-subtitle">The DPDP Act 2023 mandates a complete transformation of how Indian organizations handle personal data. Non-compliance penalties reach ₹250 Crore.</div>
+<div class="features" style="grid-template-columns:repeat(2,1fr)">
+<div class="feature"><div class="icon">⚠️</div><h3>Consent Chaos</h3><p>Organizations collect consent in fragmented, non-standard ways across 19 sectors — no unified view.</p></div>
+<div class="feature"><div class="icon">📜</div><h3>Regulatory Complexity</h3><p>DPDP Act, ISO 27001, ISO 31000, GDPR — mapping controls across frameworks is manual and error-prone.</p></div>
+<div class="feature"><div class="icon">🗣️</div><h3>Language Barriers</h3><p>Consent must be obtained in a language understood by the Data Principal — India has 22+ official languages.</p></div>
+<div class="feature"><div class="icon">🔓</div><h3>Trust Deficit</h3><p>No standardized trust scoring or immutable audit trail to verify organization compliance to regulators.</p></div>
+</div>
+</div>
+
+<!-- SOLUTION -->
+<div class="section">
+<div class="section-title">The Solution</div>
+<div class="section-subtitle">UCM Platform provides a unified, sovereign, air-gapped platform for end-to-end consent lifecycle management, compliance, and trust infrastructure.</div>
+<div class="features">
+<div class="feature"><div class="icon">📝</div><h3>Consent Lifecycle</h3><p>Create → Grant → Update → Revoke → Expire — full lifecycle with 19 sector templates in 23 languages.</p></div>
+<div class="feature"><div class="icon">🎤</div><h3>Voice Consent</h3><p>AI-powered voice consent in 12 languages for low-literacy populations. DPDP Section 6(3) compliant.</p></div>
+<div class="feature"><div class="icon">⛓️</div><h3>Consent Ledger</h3><p>Tamper-proof SHA-256 hash-chained consent records with Merkle tree verification and block explorer.</p></div>
+<div class="feature"><div class="icon">⭐</div><h3>Trust Scoring</h3><p>Organization compliance credit score (0-100) with PLATINUM, GOLD, STANDARD, AT_RISK tiers.</p></div>
+<div class="feature"><div class="icon">🛡️</div><h3>DPO Command Center</h3><p>Real-time compliance gauge, issue tracking, sector comparison, and audit readiness dashboards.</p></div>
+<div class="feature"><div class="icon">📊</div><h3>Visual Analytics</h3><p>Native SVG charts — Pie, Bar, Area, Gauge, Donut, SparkLines, Progress Rings — zero dependencies.</p></div>
+<div class="feature"><div class="icon">🔐</div><h3>Quantum-Safe PET</h3><p>Differential Privacy, ZKP, Homomorphic Encryption, Post-Quantum Crypto (Dilithium/Kyber).</p></div>
+<div class="feature"><div class="icon">🤖</div><h3>AI Governance</h3><p>Model registry, bias detection, explainability tools for AI systems processing personal data.</p></div>
+<div class="feature"><div class="icon">📱</div><h3>Data Principal App</h3><p>Dedicated mobile app for citizens — view consents, privacy score, voice consent, grievance filing.</p></div>
+</div>
+</div>
+
+<!-- SECTORS -->
+<div class="section">
+<div class="section-title">19 Regulated Sectors</div>
+<div class="section-subtitle">Pre-built templates and compliance mapping for every DPDP-regulated industry sector.</div>
+<div class="sectors">
+<span class="sector-tag">🏦 BFSI</span>
+<span class="sector-tag">🏥 Healthcare</span>
+<span class="sector-tag">📡 Telecom</span>
+<span class="sector-tag">💳 Insurance</span>
+<span class="sector-tag">🛒 E-Commerce</span>
+<span class="sector-tag">🏛️ Government</span>
+<span class="sector-tag">🎓 Education</span>
+<span class="sector-tag">📱 Social Media</span>
+<span class="sector-tag">💸 Fintech</span>
+<span class="sector-tag">🏘️ Real Estate</span>
+<span class="sector-tag">🌾 Agriculture</span>
+<span class="sector-tag">🚄 Transport</span>
+<span class="sector-tag">⚡ Energy</span>
+<span class="sector-tag">💊 Pharma</span>
+<span class="sector-tag">🏭 Manufacturing</span>
+<span class="sector-tag">📺 Media</span>
+<span class="sector-tag">⚖️ Legal</span>
+<span class="sector-tag">👥 HR & Staffing</span>
+<span class="sector-tag">🤝 NGO</span>
+</div>
+</div>
+
+<!-- TRUST -->
+<div class="section">
+<div class="section-title">Compliance & Certifications</div>
+<div class="trust">
+<div class="trust-badge"><div class="icon">🇮🇳</div><div class="name">DPDP Act 2023</div><div class="desc">Full coverage</div></div>
+<div class="trust-badge"><div class="icon">🔒</div><div class="name">ISO 27001</div><div class="desc">InfoSec Mgmt</div></div>
+<div class="trust-badge"><div class="icon">📊</div><div class="name">ISO 31000</div><div class="desc">Risk Framework</div></div>
+<div class="trust-badge"><div class="icon">🇪🇺</div><div class="name">GDPR</div><div class="desc">EU Mapped</div></div>
+<div class="trust-badge"><div class="icon">🔐</div><div class="name">NIST PQC</div><div class="desc">Quantum-Safe</div></div>
+<div class="trust-badge"><div class="icon">🤖</div><div class="name">EU AI Act</div><div class="desc">AI Governance</div></div>
+</div>
+</div>
+
+<!-- CTA -->
+<div class="cta-section">
+<h2>Ready to Become DPDP Compliant?</h2>
+<p>Join the leading organizations using UCM Platform to manage consent at scale.</p>
+<button class="cta-btn cta-primary">🚀 Schedule a Demo</button>
+</div>
+
+<div class="footer">
+<p><strong>UCM Platform v2.0</strong> — QShield AI</p>
+<p>DPDP Act 2023 • ISO 27001 • ISO 31000 • GDPR • NIST PQC</p>
+<p>© 2026 QShield AI. All rights reserved.</p>
+</div>
+</div>
+
+</body>
+</html>

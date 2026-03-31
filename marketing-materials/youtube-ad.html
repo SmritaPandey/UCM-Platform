@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QShield AI — YouTube Marketing Ad (60s)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0a0e1a; --surface: #111827; --surface-2: #1a1f36;
+      --primary: #3b82f6; --accent: #8b5cf6; --success: #22c55e; --danger: #ef4444; --warning: #f59e0b;
+      --text: #f1f5f9; --text-2: #94a3b8; --text-3: #64748b;
+      --border: rgba(148,163,184,0.15);
+      --gradient: linear-gradient(135deg, #3b82f6, #8b5cf6);
+    }
+    html, body { height: 100%; overflow: hidden; }
+    body { font-family: 'Inter', sans-serif; background: #000; color: var(--text); }
+    .viewport { width: 100vw; height: 100vh; position: relative; overflow: hidden; }
+
+    /* Scenes */
+    .scene { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; }
+    .scene.active { opacity: 1; visibility: visible; }
+    .scene-inner { position: relative; z-index: 2; text-align: center; padding: 40px; max-width: 1000px; }
+    .scene-bg { position: absolute; inset: 0; z-index: 0; }
+
+    /* Glows */
+    .glow { position: absolute; border-radius: 50%; pointer-events: none; }
+
+    /* Typography */
+    h1 { font-family: 'Outfit'; font-size: clamp(36px, 5vw, 64px); font-weight: 900; line-height: 1.1; }
+    h2 { font-family: 'Outfit'; font-size: clamp(28px, 4vw, 48px); font-weight: 800; line-height: 1.15; }
+    .g { background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .subtitle { font-size: 20px; color: var(--text-2); line-height: 1.6; margin-top: 14px; }
+
+    /* Animated elements */
+    .anim { opacity: 0; transform: translateY(40px) scale(0.95); }
+    .anim.in { opacity: 1; transform: translateY(0) scale(1); transition: opacity 0.5s ease, transform 0.5s ease; }
+    .anim.out { opacity: 0; transform: translateY(-30px) scale(1.02); transition: opacity 0.4s ease, transform 0.4s ease; }
+
+    /* Scene 1: Hook */
+    .hook-question { font-family: 'Outfit'; font-size: clamp(40px, 6vw, 72px); font-weight: 900; }
+    .hook-sub { font-size: 22px; color: var(--text-2); margin-top: 12px; }
+    .hook-penalty { display: inline-block; padding: 10px 28px; background: rgba(239,68,68,0.15); border: 1px solid rgba(239,68,68,0.3); border-radius: 12px; font-family: 'Outfit'; font-size: 36px; font-weight: 800; color: var(--danger); margin-top: 24px; }
+
+    /* Scene 2: Problem */
+    .stat-cards { display: flex; gap: 20px; justify-content: center; margin-top: 32px; flex-wrap: wrap; }
+    .stat-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 28px 32px; text-align: center; min-width: 180px; }
+    .stat-card .icon { font-size: 32px; margin-bottom: 8px; }
+    .stat-card .val { font-family: 'Outfit'; font-size: 32px; font-weight: 900; }
+    .stat-card .lbl { font-size: 12px; color: var(--text-2); margin-top: 4px; }
+
+    /* Scene 3: Solution */
+    .feat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 28px; max-width: 700px; margin-left: auto; margin-right: auto; }
+    .feat-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+    .feat-card .icon { font-size: 26px; margin-bottom: 6px; }
+    .feat-card .name { font-size: 13px; font-weight: 700; font-family: 'Outfit'; }
+    .feat-card .desc { font-size: 10px; color: var(--text-3); margin-top: 3px; }
+
+    /* Scene 4: Proof */
+    .proof-items { display: flex; gap: 14px; justify-content: center; margin-top: 24px; flex-wrap: wrap; }
+    .proof-badge { padding: 8px 20px; background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 10px; font-size: 13px; font-weight: 600; }
+    .standards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 20px; max-width: 600px; margin-left: auto; margin-right: auto; }
+    .std { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px; text-align: center; }
+    .std .emoji { font-size: 20px; display: block; margin-bottom: 2px; }
+    .std .name { font-size: 11px; font-weight: 700; }
+
+    /* Scene 5: CTA */
+    .cta-btn { display: inline-flex; align-items: center; gap: 8px; padding: 16px 44px; border-radius: 12px; font-size: 20px; font-weight: 700; margin: 6px; }
+    .cta-pri { background: var(--gradient); color: #fff; box-shadow: 0 0 40px rgba(59,130,246,0.4); }
+    .cta-sec { border: 2px solid rgba(255,255,255,0.3); color: #fff; }
+
+    /* Pulse ring animation */
+    @keyframes pulseRing {
+      0% { transform: scale(1); opacity: 0.5; }
+      100% { transform: scale(2.5); opacity: 0; }
+    }
+    .pulse-ring { position: absolute; width: 100px; height: 100px; border: 2px solid var(--primary); border-radius: 50%; animation: pulseRing 2s ease infinite; }
+
+    /* Particles */
+    .particles { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+    .particle { position: absolute; background: rgba(59,130,246,0.4); border-radius: 50%; }
+    @keyframes particleFloat {
+      0% { transform: translateY(0); opacity: 0; }
+      10% { opacity: 0.8; }
+      90% { opacity: 0.8; }
+      100% { transform: translateY(-100vh); opacity: 0; }
+    }
+
+    /* Scan line */
+    @keyframes scanLine {
+      0% { top: -5%; }
+      100% { top: 105%; }
+    }
+    .scan-line { position: absolute; width: 100%; height: 2px; background: linear-gradient(90deg, transparent, rgba(59,130,246,0.3), transparent); z-index: 3; animation: scanLine 4s linear infinite; }
+
+    /* Grid overlay */
+    .grid-overlay { position: absolute; inset: 0; background-image: 
+      linear-gradient(rgba(59,130,246,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(59,130,246,0.03) 1px, transparent 1px);
+    background-size: 60px 60px; z-index: 1; pointer-events: none; }
+
+    /* Progress */
+    .ad-progress { position: fixed; bottom: 0; left: 0; width: 100%; height: 3px; background: rgba(255,255,255,0.05); z-index: 100; }
+    .ad-progress-bar { height: 100%; background: var(--gradient); width: 0%; transition: width 0.1s linear; }
+
+    /* Controls */
+    .ad-controls { position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 100; display: flex; gap: 10px; align-items: center; background: rgba(17,24,39,0.85); backdrop-filter: blur(10px); border: 1px solid var(--border); border-radius: 50px; padding: 5px 16px; }
+    .ad-btn { width: 30px; height: 30px; border-radius: 50%; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); font-size: 12px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .ad-btn:hover { background: var(--primary); border-color: var(--primary); }
+    .ad-timer { font-size: 11px; color: var(--text-2); min-width: 60px; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+    /* Narration bar */
+    .ad-narration { position: fixed; bottom: 44px; left: 50%; transform: translateX(-50%); z-index: 90; background: rgba(0,0,0,0.75); backdrop-filter: blur(10px); padding: 8px 24px; border-radius: 6px; font-size: 13px; color: var(--text-2); max-width: 700px; text-align: center; border: 1px solid var(--border); }
+
+    /* Wipe transition */
+    .wipe { position: absolute; inset: 0; z-index: 50; background: var(--gradient); transform: scaleX(0); transform-origin: left; }
+    .wipe.go { animation: wipeAnim 0.6s ease forwards; }
+    @keyframes wipeAnim {
+      0% { transform: scaleX(0); transform-origin: left; }
+      45% { transform: scaleX(1); transform-origin: left; }
+      55% { transform: scaleX(1); transform-origin: right; }
+      100% { transform: scaleX(0); transform-origin: right; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="viewport" id="viewport">
+  <div class="wipe" id="wipe"></div>
+
+  <!-- SCENE 1: Hook (0-8s) -->
+  <div class="scene active" data-scene="0" data-duration="8000" data-narration="Is your organization DPDP ready? Penalties up to ₹250 crore are now enforceable.">
+    <div class="scene-bg" style="background:linear-gradient(135deg,#050810,#0a0e1a 60%,#111827);">
+      <div class="glow" style="width:600px;height:600px;top:-200px;right:-100px;background:radial-gradient(circle,rgba(239,68,68,0.12),transparent 70%);"></div>
+      <div class="glow" style="width:500px;height:500px;bottom:-200px;left:-100px;background:radial-gradient(circle,rgba(59,130,246,0.1),transparent 70%);"></div>
+      <div class="grid-overlay"></div>
+      <div class="scan-line"></div>
+    </div>
+    <div class="scene-inner">
+      <div class="anim" data-delay="0">
+        <div class="hook-question">Is Your Organization<br/><span class="g">DPDP Ready?</span></div>
+      </div>
+      <div class="anim" data-delay="400">
+        <div class="hook-sub">India's Digital Personal Data Protection Act is now law.</div>
+      </div>
+      <div class="anim" data-delay="800">
+        <div class="hook-penalty">⚠️ Up to ₹250 Crore Penalty</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 2: Problem (8-18s) -->
+  <div class="scene" data-scene="1" data-duration="10000" data-narration="85% of organizations are unprepared. Breach notifications must happen within 72 hours. 19 sectors are now regulated.">
+    <div class="scene-bg" style="background:var(--bg);">
+      <div class="glow" style="width:600px;height:600px;top:-150px;left:-100px;background:radial-gradient(circle,rgba(239,68,68,0.1),transparent 70%);"></div>
+      <div class="glow" style="width:400px;height:400px;bottom:-100px;right:-50px;background:radial-gradient(circle,rgba(245,158,11,0.1),transparent 70%);"></div>
+      <div class="grid-overlay"></div>
+    </div>
+    <div class="scene-inner">
+      <div class="anim" data-delay="0">
+        <h2 style="font-size:36px;">The Compliance <span style="color:var(--danger);">Gap</span></h2>
+      </div>
+      <div class="stat-cards">
+        <div class="stat-card anim" data-delay="300">
+          <div class="icon">📊</div>
+          <div class="val" style="color:var(--danger);">85%</div>
+          <div class="lbl">Organizations Unprepared</div>
+        </div>
+        <div class="stat-card anim" data-delay="500">
+          <div class="icon">⏰</div>
+          <div class="val" style="color:var(--warning);">72 hrs</div>
+          <div class="lbl">Breach Notification Window</div>
+        </div>
+        <div class="stat-card anim" data-delay="700">
+          <div class="icon">🏛️</div>
+          <div class="val g">19</div>
+          <div class="lbl">Regulated Industry Sectors</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 3: Solution (18-35s) -->
+  <div class="scene" data-scene="2" data-duration="17000" data-narration="Introducing QShield AI — India's first quantum-safe, AI-powered DPDP compliance platform with consent management, AI assistant, GRC engine, and more.">
+    <div class="scene-bg" style="background:#050810;">
+      <div class="glow" style="width:700px;height:700px;top:-200px;right:-200px;background:radial-gradient(circle,rgba(59,130,246,0.15),transparent 70%);"></div>
+      <div class="glow" style="width:500px;height:500px;bottom:-150px;left:-100px;background:radial-gradient(circle,rgba(139,92,246,0.1),transparent 70%);"></div>
+      <div class="particles" id="particles2"></div>
+      <div class="grid-overlay"></div>
+    </div>
+    <div class="scene-inner">
+      <div class="anim" data-delay="0">
+        <img src="logo.png" style="height:60px;border-radius:12px;margin-bottom:12px;" />
+      </div>
+      <div class="anim" data-delay="200">
+        <h1>Introducing <span class="g">QShield AI</span></h1>
+      </div>
+      <div class="anim" data-delay="400">
+        <p class="subtitle" style="max-width:600px;margin:10px auto 0;">Quantum-Safe · AI-Powered · Enterprise-Grade</p>
+      </div>
+      <div class="feat-grid">
+        <div class="feat-card anim" data-delay="800"><div class="icon">🛡️</div><div class="name">Consent Lifecycle</div><div class="desc">Text, voice, OTP, biometric</div></div>
+        <div class="feat-card anim" data-delay="1000"><div class="icon">🤖</div><div class="name">RAG AI Assistant</div><div class="desc">DPDP knowledge chatbot</div></div>
+        <div class="feat-card anim" data-delay="1200"><div class="icon">🔥</div><div class="name">Risk & GRC</div><div class="desc">ISO 27001 risk register</div></div>
+        <div class="feat-card anim" data-delay="1400"><div class="icon">🎤</div><div class="name">Voice Consent</div><div class="desc">22 Indian languages</div></div>
+        <div class="feat-card anim" data-delay="1600"><div class="icon">🔒</div><div class="name">Quantum-Safe</div><div class="desc">Post-quantum crypto</div></div>
+        <div class="feat-card anim" data-delay="1800"><div class="icon">🌐</div><div class="name">Multilingual</div><div class="desc">23+ languages</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 4: Social Proof (35-48s) -->
+  <div class="scene" data-scene="3" data-duration="13000" data-narration="Covering all 19 regulated sectors. Compliant with DPDP Act, GDPR, ISO 27001, ISO 31000, and NIST post-quantum standards.">
+    <div class="scene-bg" style="background:var(--bg);">
+      <div class="glow" style="width:600px;height:600px;bottom:-200px;right:-100px;background:radial-gradient(circle,rgba(34,197,94,0.1),transparent 70%);"></div>
+      <div class="glow" style="width:400px;height:400px;top:-100px;left:-50px;background:radial-gradient(circle,rgba(59,130,246,0.1),transparent 70%);"></div>
+      <div class="grid-overlay"></div>
+    </div>
+    <div class="scene-inner">
+      <div class="anim" data-delay="0">
+        <h2><span class="g">Trusted.</span> Certified. Proven.</h2>
+      </div>
+      <div class="proof-items">
+        <div class="proof-badge anim" data-delay="300">🛡️ 19+ Sectors Covered</div>
+        <div class="proof-badge anim" data-delay="450">🌐 23 Languages</div>
+        <div class="proof-badge anim" data-delay="600">📊 36 Database Tables</div>
+        <div class="proof-badge anim" data-delay="750">⚡ 15+ REST APIs</div>
+      </div>
+      <div class="standards">
+        <div class="std anim" data-delay="1000"><span class="emoji">🇮🇳</span><div class="name">DPDP Act</div></div>
+        <div class="std anim" data-delay="1100"><span class="emoji">🇪🇺</span><div class="name">GDPR</div></div>
+        <div class="std anim" data-delay="1200"><span class="emoji">🔒</span><div class="name">ISO 27001</div></div>
+        <div class="std anim" data-delay="1300"><span class="emoji">📊</span><div class="name">ISO 31000</div></div>
+        <div class="std anim" data-delay="1400"><span class="emoji">🛡️</span><div class="name">ISO 27701</div></div>
+        <div class="std anim" data-delay="1500"><span class="emoji">🏥</span><div class="name">ISO 27799</div></div>
+        <div class="std anim" data-delay="1600"><span class="emoji">⚛️</span><div class="name">NIST PQC</div></div>
+        <div class="std anim" data-delay="1700"><span class="emoji">📋</span><div class="name">SOC 2</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 5: CTA (48-60s) -->
+  <div class="scene" data-scene="4" data-duration="12000" data-narration="Start your free demo today at q-shield-dot-a-i. Quantum-safe compliance starts here.">
+    <div class="scene-bg" style="background:linear-gradient(135deg,#0a0e1a 0%,#1e3a8a 50%,#5b21b6 100%);">
+      <div class="glow" style="width:900px;height:900px;top:-300px;left:50%;transform:translateX(-50%);background:radial-gradient(circle,rgba(59,130,246,0.2),transparent 70%);"></div>
+      <div class="particles" id="particles4"></div>
+    </div>
+    <div class="scene-inner">
+      <div style="position:relative;display:inline-block;">
+        <div class="anim" data-delay="0"><img src="logo.png" style="height:80px;border-radius:16px;" /></div>
+        <div class="pulse-ring" style="top:50%;left:50%;transform:translate(-50%,-50%);"></div>
+      </div>
+      <div class="anim" data-delay="200">
+        <h1 style="margin-top:20px;">Start Your <span class="g">Free Demo</span><br/>Today</h1>
+      </div>
+      <div class="anim" data-delay="400">
+        <p class="subtitle" style="max-width:600px;margin:12px auto 0;">Quantum-safe, AI-powered DPDP compliance for your enterprise</p>
+      </div>
+      <div class="anim" data-delay="600" style="margin-top:28px;">
+        <span class="cta-btn cta-pri">🚀 Request Demo</span>
+        <span class="cta-btn cta-sec">📞 Contact Sales</span>
+      </div>
+      <div class="anim" data-delay="800" style="margin-top:28px;">
+        <div style="font-size:16px;font-weight:600;">www.qshield.ai</div>
+        <div style="font-size:12px;color:var(--text-3);margin-top:6px;">📧 sales@qshield.ai &nbsp;|&nbsp; 📞 +91 11-4000-0000</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Progress -->
+<div class="ad-progress"><div class="ad-progress-bar" id="adProgressBar"></div></div>
+
+<!-- Narration -->
+<div class="ad-narration" id="adNarration"></div>
+
+<!-- Controls -->
+<div class="ad-controls">
+  <button class="ad-btn" id="adPlayBtn" onclick="togglePlay()">⏸</button>
+  <span class="ad-timer" id="adTimer">0:00 / 1:00</span>
+  <button class="ad-btn" onclick="restart()">↺</button>
+  <button class="ad-btn" onclick="toggleFS()">⛶</button>
+</div>
+
+<script>
+  const scenes = document.querySelectorAll('.scene');
+  const total = scenes.length;
+  const progressBar = document.getElementById('adProgressBar');
+  const narrationEl = document.getElementById('adNarration');
+  const timerEl = document.getElementById('adTimer');
+  const playBtn = document.getElementById('adPlayBtn');
+  const wipe = document.getElementById('wipe');
+
+  let current = 0;
+  let playing = true;
+  let sceneTimer = null;
+  let sceneStart = 0;
+  let sceneElapsed = 0;
+  let totalDuration = 0;
+
+  scenes.forEach(s => { totalDuration += parseInt(s.dataset.duration); });
+
+  // Create particles
+  function createParticles(id) {
+    const c = document.getElementById(id);
+    if (!c) return;
+    for (let i = 0; i < 25; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      const size = 2 + Math.random() * 3;
+      p.style.width = size + 'px';
+      p.style.height = size + 'px';
+      p.style.left = Math.random() * 100 + '%';
+      p.style.top = (100 + Math.random() * 50) + '%';
+      p.style.animation = `particleFloat ${5 + Math.random() * 6}s ${Math.random() * 6}s infinite`;
+      c.appendChild(p);
+    }
+  }
+  createParticles('particles2');
+  createParticles('particles4');
+
+  function showScene(n, withWipe = true) {
+    if (withWipe && n !== 0) {
+      wipe.classList.remove('go');
+      void wipe.offsetWidth;
+      wipe.classList.add('go');
+    }
+
+    const delay = (withWipe && n !== 0) ? 300 : 0;
+    setTimeout(() => {
+      // Animate out current
+      scenes[current].querySelectorAll('.anim').forEach(el => {
+        el.classList.remove('in');
+        el.classList.add('out');
+      });
+
+      setTimeout(() => {
+        scenes[current].classList.remove('active');
+        current = n;
+        scenes[current].classList.add('active');
+        narrationEl.textContent = scenes[current].dataset.narration || '';
+
+        // Animate in
+        const items = scenes[current].querySelectorAll('.anim');
+        items.forEach(el => {
+          el.classList.remove('out', 'in');
+          const d = parseInt(el.dataset.delay || 0);
+          setTimeout(() => el.classList.add('in'), d);
+        });
+
+        sceneElapsed = 0;
+        if (playing) startSceneTimer();
+      }, 150);
+    }, delay);
+  }
+
+  function startSceneTimer() {
+    clearInterval(sceneTimer);
+    const dur = parseInt(scenes[current].dataset.duration);
+    sceneStart = Date.now() - sceneElapsed;
+
+    sceneTimer = setInterval(() => {
+      sceneElapsed = Date.now() - sceneStart;
+      updateProgress();
+
+      if (sceneElapsed >= dur) {
+        clearInterval(sceneTimer);
+        if (current < total - 1) {
+          showScene(current + 1);
+        } else {
+          playing = false;
+          playBtn.textContent = '▶';
+        }
+      }
+    }, 50);
+  }
+
+  function updateProgress() {
+    let pre = 0;
+    for (let i = 0; i < current; i++) pre += parseInt(scenes[i].dataset.duration);
+    const elapsed = pre + sceneElapsed;
+    progressBar.style.width = (elapsed / totalDuration * 100) + '%';
+    const es = Math.floor(elapsed / 1000);
+    const ts = Math.floor(totalDuration / 1000);
+    timerEl.textContent = fmtTime(es) + ' / ' + fmtTime(ts);
+  }
+
+  function fmtTime(s) { return Math.floor(s / 60) + ':' + (s % 60 < 10 ? '0' : '') + (s % 60); }
+
+  function togglePlay() {
+    playing = !playing;
+    playBtn.textContent = playing ? '⏸' : '▶';
+    if (playing) {
+      if (current === total - 1 && sceneElapsed >= parseInt(scenes[current].dataset.duration)) {
+        restart();
+      } else {
+        startSceneTimer();
+      }
+    } else {
+      clearInterval(sceneTimer);
+    }
+  }
+
+  function restart() {
+    clearInterval(sceneTimer);
+    sceneElapsed = 0;
+    playing = true;
+    playBtn.textContent = '⏸';
+    showScene(0, false);
+  }
+
+  function toggleFS() {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+    else document.exitFullscreen();
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === ' ') { e.preventDefault(); togglePlay(); }
+    if (e.key === 'r') restart();
+    if (e.key === 'f' || e.key === 'F') toggleFS();
+  });
+
+  // Start
+  showScene(0, false);
+</script>
+
+</body>
+</html>

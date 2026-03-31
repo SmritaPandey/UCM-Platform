@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UCM Platform — Pitch Deck</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:#0a0e1a;color:#f0f4ff;overflow-x:hidden}
+.slide{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 40px;position:relative;border-bottom:1px solid rgba(255,255,255,0.04)}
+.slide-number{position:absolute;top:20px;right:32px;font-size:11px;color:#3a4565;font-weight:600}
+h1{font-family:'Outfit',sans-serif;font-size:52px;font-weight:800;text-align:center;margin-bottom:16px}
+h2{font-family:'Outfit',sans-serif;font-size:40px;font-weight:800;text-align:center;margin-bottom:12px}
+h3{font-family:'Outfit',sans-serif;font-size:28px;font-weight:700;text-align:center;margin-bottom:12px;color:#60a5fa}
+.grad{background:linear-gradient(135deg,#3b82f6,#8b5cf6,#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.sub{font-size:18px;color:#5b6a8a;text-align:center;max-width:700px;margin:0 auto}
+.small{font-size:13px;color:#3a4565;text-align:center;margin-top:12px}
+/* Grids */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px;width:100%;max-width:800px;margin:32px auto 0}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;width:100%;max-width:900px;margin:32px auto 0}
+.grid4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:16px;width:100%;max-width:900px;margin:32px auto 0}
+/* Cards */
+.card{background:#151d35;border:1px solid rgba(255,255,255,0.06);border-radius:16px;padding:28px;transition:all 0.3s}
+.card:hover{border-color:rgba(59,130,246,0.3);transform:translateY(-3px)}
+.card .icon{font-size:36px;margin-bottom:12px}
+.card h4{font-size:16px;font-weight:700;margin-bottom:6px}
+.card p{font-size:13px;color:#5b6a8a;line-height:1.6;margin:0}
+.card .val{font-family:'Outfit',sans-serif;font-size:36px;font-weight:800;color:#3b82f6}
+/* Stat Row */
+.stat-row{display:flex;gap:48px;margin-top:40px}
+.stat-item{text-align:center}
+.stat-item .num{font-family:'Outfit',sans-serif;font-size:52px;font-weight:800;background:linear-gradient(135deg,#3b82f6,#8b5cf6);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.stat-item .label{font-size:13px;color:#5b6a8a;margin-top:4px}
+/* Timeline */
+.timeline{width:100%;max-width:700px;margin:32px auto 0}
+.tl-item{display:flex;gap:20px;margin-bottom:24px}
+.tl-dot{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#3b82f6,#8b5cf6);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:14px;flex-shrink:0}
+.tl-content h5{font-size:15px;font-weight:700;margin-bottom:4px}
+.tl-content p{font-size:13px;color:#5b6a8a}
+/* Table */
+table{width:100%;max-width:800px;margin:24px auto 0;border-collapse:collapse;background:#151d35;border-radius:14px;overflow:hidden}
+th{padding:14px 18px;text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#5b6a8a;background:#1c2545}
+td{padding:12px 18px;font-size:13px;color:#94a3c8;border-top:1px solid rgba(255,255,255,0.04)}
+/* Badges */
+.badge{display:inline-block;padding:4px 12px;border-radius:6px;font-size:11px;font-weight:700;letter-spacing:0.5px}
+.bb{background:rgba(59,130,246,0.15);color:#60a5fa}
+.bg{background:rgba(34,197,94,0.15);color:#4ade80}
+.bp{background:rgba(139,92,246,0.15);color:#a78bfa}
+/* Nav */
+.slide-nav{position:fixed;right:16px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px;z-index:1000}
+.slide-nav a{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.1);transition:all 0.3s}
+.slide-nav a:hover,.slide-nav a.active{background:#3b82f6;border-color:#3b82f6}
+/* Print */
+@media print{.slide{min-height:auto;page-break-after:always;padding:32px}body{background:#fff;color:#111}h1,h2,h3,.grad,.stat-item .num{-webkit-text-fill-color:initial;color:#111}.card{background:#f9fafb;border-color:#e5e7eb}p,.card p,.sub{color:#444}.slide-nav{display:none}}
+@media(max-width:768px){h1{font-size:32px}h2{font-size:28px}.grid2,.grid3,.grid4{grid-template-columns:1fr}.stat-row{flex-direction:column;gap:20px}}
+</style>
+</head>
+<body>
+
+<!-- Slide Navigation Dots -->
+<div class="slide-nav">
+<a href="#s1" title="Cover"></a>
+<a href="#s2" title="Problem"></a>
+<a href="#s3" title="Solution"></a>
+<a href="#s4" title="Platform"></a>
+<a href="#s5" title="Architecture"></a>
+<a href="#s6" title="Market"></a>
+<a href="#s7" title="Differentiators"></a>
+<a href="#s8" title="Roadmap"></a>
+<a href="#s9" title="Pricing"></a>
+<a href="#s10" title="Team"></a>
+<a href="#s11" title="CTA"></a>
+</div>
+
+<!-- SLIDE 1: Cover -->
+<div class="slide" id="s1" style="background:radial-gradient(ellipse at 50% 30%,rgba(59,130,246,0.12),transparent 50%)">
+<span class="slide-number">01</span>
+<div style="font-size:48px;margin-bottom:20px">🛡️</div>
+<h1 class="grad">UCM Platform</h1>
+<p class="sub">Universal Consent & Compliance Management Platform</p>
+<p style="color:#3a4565;font-size:14px;margin-top:16px">QShield AI — Investor Pitch Deck</p>
+<div class="stat-row">
+<div class="stat-item"><div class="num">25+</div><div class="label">Modules</div></div>
+<div class="stat-item"><div class="num">19</div><div class="label">Sectors</div></div>
+<div class="stat-item"><div class="num">23</div><div class="label">Languages</div></div>
+<div class="stat-item"><div class="num">₹0</div><div class="label">Ext. Dependencies</div></div>
+</div>
+</div>
+
+<!-- SLIDE 2: The Problem -->
+<div class="slide" id="s2">
+<span class="slide-number">02</span>
+<h2>The Problem</h2>
+<p class="sub">The Digital Personal Data Protection Act 2023 creates a ₹34,000 Cr compliance opportunity — and organizations are unprepared.</p>
+<div class="grid2" style="margin-top:40px">
+<div class="card"><div class="icon">💰</div><h4>₹250 Cr Penalty</h4><p>Maximum fine for non-compliance per incident. DPDP Board can impose penalties without judicial review.</p></div>
+<div class="card"><div class="icon">📊</div><h4>500K+ Organizations</h4><p>Significant Data Fiduciaries across 19 sectors must comply. Most have zero infrastructure.</p></div>
+<div class="card"><div class="icon">🗣️</div><h4>23 Languages</h4><p>Consent must be captured in Data Principal's language. India has 22 scheduled languages + English.</p></div>
+<div class="card"><div class="icon">⏰</div><h4>72-Hour Window</h4><p>Breach notification to DPDP Board must happen within 72 hours. Most organizations lack detection systems.</p></div>
+</div>
+</div>
+
+<!-- SLIDE 3: Our Solution -->
+<div class="slide" id="s3" style="background:radial-gradient(ellipse at 50% 50%,rgba(139,92,246,0.08),transparent 50%)">
+<span class="slide-number">03</span>
+<h2>Our Solution</h2>
+<p class="sub">A unified, sovereign, air-gapped platform for end-to-end consent lifecycle, compliance, and digital trust infrastructure.</p>
+<div class="grid3" style="margin-top:40px">
+<div class="card"><div class="icon">📝</div><h4>Consent Engine</h4><p>Full lifecycle: Create → Grant → Update → Revoke → Expire. Voice consent in 23 languages. 19 sector templates.</p></div>
+<div class="card"><div class="icon">📊</div><h4>Compliance Hub</h4><p>DPDP + ISO 27001 + ISO 31000 + GDPR mapping. Policy lifecycle. Self-assessment. Breach notification.</p></div>
+<div class="card"><div class="icon">⛓️</div><h4>Trust Infrastructure</h4><p>Hash-chained ledger. Credit scoring (0-100). PQC crypto. AI governance. Consent wallet.</p></div>
+</div>
+</div>
+
+<!-- SLIDE 4: Platform Overview -->
+<div class="slide" id="s4">
+<span class="slide-number">04</span>
+<h2>Platform Overview</h2>
+<p class="sub">25+ enterprise modules across 6 capability domains</p>
+<div class="grid3" style="margin-top:32px">
+<div class="card"><div class="icon">📋</div><h4>Consent Management</h4><p>Form Builder • Voice Consent • Consent Manager • Sector Explorer</p></div>
+<div class="card"><div class="icon">🏛️</div><h4>Governance & GRC</h4><p>Policy Engine • Risk Register • Compliance Map • Assessment • Audit Trail • Breach Mgmt</p></div>
+<div class="card"><div class="icon">🤖</div><h4>AI & Intelligence</h4><p>AI Assistant • Data Lineage • Grievance Center • Language Center</p></div>
+<div class="card"><div class="icon">👁️</div><h4>Stakeholder Views</h4><p>DPO Dashboard • Regulator Board — with interactive SVG charts</p></div>
+<div class="card"><div class="icon">⛓️</div><h4>Trust Infrastructure</h4><p>Consent Ledger • Credit Score • NDCE Exchange • PET Layer • AI Gov • Wallet</p></div>
+<div class="card"><div class="icon">📱</div><h4>Mobile App</h4><p>Data Principal-only: My Consents, Privacy Score, Voice Consent, Wallet, Grievance</p></div>
+</div>
+</div>
+
+<!-- SLIDE 5: Architecture -->
+<div class="slide" id="s5" style="background:radial-gradient(ellipse at 80% 20%,rgba(59,130,246,0.06),transparent 40%)">
+<span class="slide-number">05</span>
+<h2>Architecture</h2>
+<p class="sub">Java-first, air-gapped, zero external dependencies</p>
+<table style="margin-top:32px">
+<tr><th>Layer</th><th>Technology</th><th>Highlights</th></tr>
+<tr><td>Backend API</td><td>Java Spring Boot 3.x</td><td>32 REST endpoints, JWT auth, RBAC</td></tr>
+<tr><td>Web Frontend</td><td>React 18 + Vite</td><td>25+ pages, native SVG charts, dark/light themes</td></tr>
+<tr><td>Mobile</td><td>React Native + Expo</td><td>Data Principal-only, 5 screens, voice consent</td></tr>
+<tr><td>Crypto Engine</td><td>C (JNI)</td><td>SHA-256 hash chain, PQC (Dilithium/Kyber)</td></tr>
+<tr><td>Database</td><td>H2 / PostgreSQL</td><td>Embedded for air-gap, PostgreSQL for enterprise</td></tr>
+<tr><td>Charts</td><td>Native SVG</td><td>8 components, zero npm dependencies</td></tr>
+</table>
+</div>
+
+<!-- SLIDE 6: Market Opportunity -->
+<div class="slide" id="s6">
+<span class="slide-number">06</span>
+<h2>Market Opportunity</h2>
+<p class="sub">India's privacy compliance market is projected at $4.2 Bn by 2028</p>
+<div class="grid4" style="margin-top:40px">
+<div class="card" style="text-align:center"><div class="val">₹34K Cr</div><p>Total Addressable Market</p></div>
+<div class="card" style="text-align:center"><div class="val">500K+</div><p>Target Organizations</p></div>
+<div class="card" style="text-align:center"><div class="val">19</div><p>Regulated Sectors</p></div>
+<div class="card" style="text-align:center"><div class="val">1.4B</div><p>Data Principals</p></div>
+</div>
+<p style="text-align:center;color:#5b6a8a;margin-top:32px;font-size:13px">
+Source: MEITY, NASSCOM, Gartner Privacy Market Analysis 2025
+</p>
+</div>
+
+<!-- SLIDE 7: Differentiators -->
+<div class="slide" id="s7" style="background:radial-gradient(ellipse at 30% 70%,rgba(139,92,246,0.06),transparent 40%)">
+<span class="slide-number">07</span>
+<h2>Why UCM?</h2>
+<p class="sub">Key differentiators vs. global competitors</p>
+<table style="margin-top:32px">
+<tr><th>Feature</th><th>UCM</th><th>OneTrust</th><th>BigID</th></tr>
+<tr><td>DPDP Act 2023 Native</td><td><span class="badge bg">✅ Full</span></td><td>⚠️ Partial</td><td>❌ No</td></tr>
+<tr><td>Indian Languages (23)</td><td><span class="badge bg">✅ Yes</span></td><td>❌ No</td><td>❌ No</td></tr>
+<tr><td>Voice Consent</td><td><span class="badge bg">✅ Yes</span></td><td>❌ No</td><td>❌ No</td></tr>
+<tr><td>Air-Gapped Deployment</td><td><span class="badge bg">✅ Yes</span></td><td>❌ Cloud Only</td><td>❌ Cloud Only</td></tr>
+<tr><td>Post-Quantum Crypto</td><td><span class="badge bg">✅ Dilithium/Kyber</span></td><td>❌ No</td><td>❌ No</td></tr>
+<tr><td>Consent Credit Score</td><td><span class="badge bg">✅ 0-100</span></td><td>❌ No</td><td>❌ No</td></tr>
+<tr><td>Hash-Chained Ledger</td><td><span class="badge bg">✅ SHA-256</span></td><td>❌ No</td><td>❌ No</td></tr>
+<tr><td>Data Principal Mobile App</td><td><span class="badge bg">✅ iOS/Android</span></td><td>⚠️ Portal Only</td><td>❌ No</td></tr>
+<tr><td>Pricing (Enterprise/yr)</td><td><span class="badge bb">₹25L</span></td><td>$100K+</td><td>$150K+</td></tr>
+</table>
+</div>
+
+<!-- SLIDE 8: Roadmap -->
+<div class="slide" id="s8">
+<span class="slide-number">08</span>
+<h2>Roadmap</h2>
+<p class="sub">Phased delivery aligned with DPDP Act enforcement timeline</p>
+<div class="timeline" style="margin-top:40px">
+<div class="tl-item"><div class="tl-dot">Q1</div><div class="tl-content"><h5>Platform Core — <span class="badge bg">DELIVERED</span></h5><p>25+ modules, 19 sectors, 23 languages, voice consent, compliance engine, graphical dashboards</p></div></div>
+<div class="tl-item"><div class="tl-dot">Q2</div><div class="tl-content"><h5>Trust Infrastructure</h5><p>Consent Ledger Network, Credit Score, NDCE Exchange, Privacy Tech (PET), AI Governance</p></div></div>
+<div class="tl-item"><div class="tl-dot">Q3</div><div class="tl-content"><h5>Enterprise Scale</h5><p>Multi-tenant SaaS, Kubernetes orchestration, advanced analytics, regulator API integration</p></div></div>
+<div class="tl-item"><div class="tl-dot">Q4</div><div class="tl-content"><h5>Market Expansion</h5><p>ASEAN/MENA region compliance frameworks, channel partner program, marketplace integrations</p></div></div>
+</div>
+</div>
+
+<!-- SLIDE 9: Pricing -->
+<div class="slide" id="s9" style="background:radial-gradient(ellipse at 50% 50%,rgba(59,130,246,0.06),transparent 50%)">
+<span class="slide-number">09</span>
+<h2>Pricing Model</h2>
+<p class="sub">Tiered pricing for organizations of all sizes</p>
+<div class="grid3" style="margin-top:40px">
+<div class="card" style="text-align:center">
+<h4>Starter</h4>
+<div class="val" style="margin:16px 0">₹5L</div>
+<p style="font-size:12px">/year</p>
+<p style="margin-top:16px;font-size:12px;text-align:left">• 5 modules<br>• 1 sector<br>• 1K consents/mo<br>• 5 users<br>• Email support</p>
+</div>
+<div class="card" style="text-align:center;border-color:rgba(59,130,246,0.3)">
+<h4>Enterprise <span class="badge bb">POPULAR</span></h4>
+<div class="val" style="margin:16px 0">₹25L</div>
+<p style="font-size:12px">/year</p>
+<p style="margin-top:16px;font-size:12px;text-align:left">• All 25+ modules<br>• All 19 sectors<br>• Unlimited consents<br>• Unlimited users<br>• 24/7 support + SLA<br>• PET + PQC modules</p>
+</div>
+<div class="card" style="text-align:center">
+<h4>Government</h4>
+<div class="val" style="margin:16px 0">Custom</div>
+<p style="font-size:12px">&nbsp;</p>
+<p style="margin-top:16px;font-size:12px;text-align:left">• Air-gapped deploy<br>• On-premise hardware<br>• Custom integrations<br>• Dedicated team<br>• Source code escrow<br>• Security clearance</p>
+</div>
+</div>
+</div>
+
+<!-- SLIDE 10: Team -->
+<div class="slide" id="s10">
+<span class="slide-number">10</span>
+<h2>Team</h2>
+<p class="sub">Built by experts in Digital Public Infrastructure, Privacy Engineering, and Enterprise Software</p>
+<div class="grid3" style="margin-top:32px">
+<div class="card" style="text-align:center"><div class="icon">👨‍💼</div><h4>CEO & Architect</h4><p>25+ years in DPI design, UPI/Aadhaar ecosystem, IBM GRC, ServiceNow</p></div>
+<div class="card" style="text-align:center"><div class="icon">👩‍💻</div><h4>CTO</h4><p>Enterprise Java, Spring Boot, Cryptographic Engineering, Post-Quantum R&D</p></div>
+<div class="card" style="text-align:center"><div class="icon">👨‍⚖️</div><h4>Chief Privacy Officer</h4><p>DPDP Act advisory, GDPR compliance, ISO 27001/31000 lead auditor</p></div>
+</div>
+</div>
+
+<!-- SLIDE 11: CTA -->
+<div class="slide" id="s11" style="background:radial-gradient(ellipse at 50% 50%,rgba(59,130,246,0.12),transparent 50%)">
+<span class="slide-number">11</span>
+<div style="font-size:64px;margin-bottom:24px">🛡️</div>
+<h2 class="grad" style="font-size:44px">Let's Build India's Trust Infrastructure</h2>
+<p class="sub" style="margin-top:16px">UCM Platform — The sovereign platform for consent, compliance, and digital trust.</p>
+<div style="margin-top:40px;display:flex;gap:16px">
+<button style="padding:16px 36px;border-radius:12px;font-size:16px;font-weight:700;border:none;cursor:pointer;background:linear-gradient(135deg,#3b82f6,#8b5cf6);color:#fff;box-shadow:0 0 30px rgba(59,130,246,0.3)">🚀 Schedule Demo</button>
+<button style="padding:16px 36px;border-radius:12px;font-size:16px;font-weight:700;border:1px solid rgba(255,255,255,0.1);cursor:pointer;background:rgba(255,255,255,0.05);color:#f0f4ff">📧 Contact Us</button>
+</div>
+<p class="small" style="margin-top:32px">info@qshield.ai • www.qshield.ai</p>
+<p class="small">DPDP Act 2023 • ISO 27001 • ISO 31000 • GDPR • NIST PQC</p>
+</div>
+
+<script>
+// Highlight active slide nav dot on scroll
+const slides = document.querySelectorAll('.slide');
+const dots = document.querySelectorAll('.slide-nav a');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      dots.forEach(d => d.classList.remove('active'));
+      document.querySelector(`.slide-nav a[href="#${id}"]`)?.classList.add('active');
+    }
+  });
+}, { threshold: 0.5 });
+slides.forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>

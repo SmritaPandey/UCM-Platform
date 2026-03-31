@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QShield AI — Quantum-Safe Intelligent Compliance Platform</title>
+  <meta name="description" content="India's first quantum-safe, AI-powered DPDP Act 2023 compliance platform. Enterprise-grade GRC, consent management, and data protection for all 19 regulated sectors." />
+  <link rel="icon" href="logo.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0a0e1a; --bg-2: #111827; --bg-3: #1e293b;
+      --surface: #1a1f36; --surface-2: #232946; --surface-3: #2d3555;
+      --primary: #3b82f6; --primary-glow: rgba(59,130,246,0.3);
+      --accent: #8b5cf6; --accent-glow: rgba(139,92,246,0.25);
+      --success: #22c55e; --warning: #f59e0b; --danger: #ef4444;
+      --text: #f1f5f9; --text-2: #94a3b8; --text-3: #64748b;
+      --border: rgba(148,163,184,0.12);
+      --gradient: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      --gradient-dark: linear-gradient(135deg, #1e3a8a, #5b21b6);
+      --radius: 12px; --transition: 0.3s cubic-bezier(.4,0,.2,1);
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+    a { color: var(--primary); text-decoration: none; transition: var(--transition); }
+    a:hover { color: #60a5fa; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+    /* === NAV === */
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(10,14,26,0.85); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .nav-brand { display: flex; align-items: center; gap: 12px; }
+    .nav-brand img { height: 36px; border-radius: 8px; }
+    .nav-brand span { font-family: 'Outfit'; font-weight: 700; font-size: 20px; background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .nav-links { display: flex; gap: 28px; align-items: center; }
+    .nav-links a { color: var(--text-2); font-size: 14px; font-weight: 500; }
+    .nav-links a:hover { color: var(--text); }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 24px; border-radius: 8px; font-weight: 600; font-size: 14px; border: none; cursor: pointer; transition: var(--transition); font-family: 'Inter'; }
+    .btn-primary { background: var(--gradient); color: #fff; box-shadow: 0 0 20px var(--primary-glow); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 30px var(--primary-glow); }
+    .btn-outline { background: transparent; color: var(--primary); border: 1px solid var(--primary); }
+    .btn-outline:hover { background: rgba(59,130,246,0.1); }
+    .btn-lg { padding: 14px 36px; font-size: 16px; border-radius: 10px; }
+
+    /* === HERO === */
+    .hero { padding: 160px 0 100px; text-align: center; position: relative; overflow: hidden; }
+    .hero::before { content: ''; position: absolute; top: -200px; left: 50%; transform: translateX(-50%); width: 800px; height: 800px; background: radial-gradient(circle, var(--primary-glow) 0%, transparent 70%); pointer-events: none; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 50px; font-size: 12px; color: var(--text-2); margin-bottom: 24px; }
+    .hero-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--success); animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+    .hero h1 { font-family: 'Outfit'; font-size: clamp(36px, 5vw, 64px); font-weight: 900; line-height: 1.1; margin-bottom: 24px; }
+    .hero h1 .gradient { background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero p { font-size: 18px; color: var(--text-2); max-width: 700px; margin: 0 auto 40px; line-height: 1.8; }
+    .hero-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .hero-stats { display: flex; gap: 48px; justify-content: center; margin-top: 60px; }
+    .hero-stat { text-align: center; }
+    .hero-stat .number { font-family: 'Outfit'; font-size: 40px; font-weight: 800; background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero-stat .label { font-size: 12px; color: var(--text-3); text-transform: uppercase; letter-spacing: 1px; margin-top: 4px; }
+
+    /* === SECTIONS === */
+    section { padding: 100px 0; }
+    .section-title { text-align: center; margin-bottom: 60px; }
+    .section-title h2 { font-family: 'Outfit'; font-size: 36px; font-weight: 800; margin-bottom: 16px; }
+    .section-title p { color: var(--text-2); font-size: 16px; max-width: 600px; margin: 0 auto; }
+    .section-title .overline { font-size: 12px; text-transform: uppercase; letter-spacing: 2px; color: var(--primary); font-weight: 600; margin-bottom: 8px; }
+
+    /* === FEATURES === */
+    .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .feature-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 32px; transition: var(--transition); }
+    .feature-card:hover { border-color: var(--primary); transform: translateY(-4px); box-shadow: 0 10px 40px rgba(0,0,0,0.3); }
+    .feature-icon { width: 48px; height: 48px; border-radius: 10px; background: var(--gradient-dark); display: flex; align-items: center; justify-content: center; font-size: 22px; margin-bottom: 20px; }
+    .feature-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 10px; font-family: 'Outfit'; }
+    .feature-card p { color: var(--text-2); font-size: 14px; line-height: 1.7; }
+
+    /* === SECTORS === */
+    .sectors-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+    .sector-pill { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; text-align: center; font-size: 13px; font-weight: 500; transition: var(--transition); cursor: default; }
+    .sector-pill:hover { border-color: var(--primary); background: rgba(59,130,246,0.05); }
+    .sector-pill .emoji { font-size: 24px; display: block; margin-bottom: 6px; }
+
+    /* === PRICING === */
+    .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .price-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 36px; text-align: center; position: relative; transition: var(--transition); }
+    .price-card.featured { border-color: var(--primary); box-shadow: 0 0 40px var(--primary-glow); }
+    .price-card.featured::before { content: 'MOST POPULAR'; position: absolute; top: -12px; left: 50%; transform: translateX(-50%); padding: 4px 16px; background: var(--gradient); color: #fff; font-size: 10px; font-weight: 700; border-radius: 20px; letter-spacing: 1px; }
+    .price-card h3 { font-family: 'Outfit'; font-size: 22px; font-weight: 700; margin-bottom: 8px; }
+    .price-card .price { font-family: 'Outfit'; font-size: 42px; font-weight: 900; margin: 16px 0; }
+    .price-card .price span { font-size: 16px; color: var(--text-3); font-weight: 400; }
+    .price-card .desc { color: var(--text-2); font-size: 13px; margin-bottom: 24px; }
+    .price-card ul { list-style: none; text-align: left; margin-bottom: 28px; }
+    .price-card li { padding: 8px 0; font-size: 13px; color: var(--text-2); border-bottom: 1px solid var(--border); display: flex; gap: 8px; align-items: flex-start; }
+    .price-card li::before { content: '✓'; color: var(--success); font-weight: 700; }
+
+    /* === COMPLIANCE === */
+    .compliance-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .compliance-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; text-align: center; }
+    .compliance-card .badge { font-size: 28px; margin-bottom: 10px; display: block; }
+    .compliance-card h4 { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+    .compliance-card p { font-size: 11px; color: var(--text-3); }
+
+    /* === TRAINING === */
+    .training-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .training-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; }
+    .training-card h4 { font-size: 16px; font-weight: 700; margin-bottom: 8px; font-family: 'Outfit'; }
+    .training-card p { font-size: 13px; color: var(--text-2); margin-bottom: 16px; }
+    .training-card .module-list { list-style: none; }
+    .training-card .module-list li { padding: 8px 0; font-size: 13px; color: var(--text-2); border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 8px; }
+    .training-card .module-list li::before { content: '📖'; }
+
+    /* === DEPLOYMENT === */
+    .deploy-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .deploy-step { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; text-align: center; position: relative; }
+    .deploy-step .step-num { width: 32px; height: 32px; border-radius: 50%; background: var(--gradient); color: #fff; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; }
+    .deploy-step h4 { font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+    .deploy-step p { font-size: 12px; color: var(--text-3); }
+
+    /* === GARTNER === */
+    .gartner-section { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 48px; }
+    .gartner-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+    .gartner-matrix { width: 100%; aspect-ratio: 1; position: relative; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+    .gartner-matrix .quadrant { position: absolute; width: 50%; height: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; color: var(--text-3); font-weight: 500; }
+    .gartner-matrix .q-tl { top: 0; left: 0; background: rgba(139,92,246,0.05); }
+    .gartner-matrix .q-tr { top: 0; right: 0; background: rgba(59,130,246,0.08); border: 2px solid var(--primary); border-radius: 4px; }
+    .gartner-matrix .q-bl { bottom: 0; left: 0; background: rgba(148,163,184,0.03); }
+    .gartner-matrix .q-br { bottom: 0; right: 0; background: rgba(34,197,94,0.05); }
+    .gartner-matrix .dot { position: absolute; width: 16px; height: 16px; border-radius: 50%; background: var(--primary); box-shadow: 0 0 12px var(--primary-glow); top: 18%; right: 18%; }
+    .gartner-matrix .dot-label { position: absolute; top: 12%; right: 6%; font-size: 11px; font-weight: 600; color: var(--primary); }
+
+    /* === CTA === */
+    .cta-section { background: var(--gradient-dark); border-radius: 20px; padding: 60px; text-align: center; margin: 20px 0; }
+    .cta-section h2 { font-family: 'Outfit'; font-size: 32px; font-weight: 800; margin-bottom: 16px; }
+    .cta-section p { color: var(--text-2); font-size: 16px; margin-bottom: 32px; }
+
+    /* === FOOTER === */
+    footer { padding: 60px 0 30px; border-top: 1px solid var(--border); }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+    .footer-brand p { color: var(--text-3); font-size: 13px; margin-top: 10px; line-height: 1.7; }
+    .footer-col h4 { font-size: 13px; font-weight: 600; margin-bottom: 16px; text-transform: uppercase; letter-spacing: 1px; color: var(--text-2); }
+    .footer-col a { display: block; color: var(--text-3); font-size: 13px; padding: 4px 0; }
+    .footer-col a:hover { color: var(--primary); }
+    .footer-bottom { border-top: 1px solid var(--border); padding-top: 20px; display: flex; justify-content: space-between; font-size: 12px; color: var(--text-3); }
+
+    /* === RESPONSIVE === */
+    @media (max-width: 768px) {
+      .features-grid, .pricing-grid, .gartner-grid, .training-grid { grid-template-columns: 1fr; }
+      .compliance-grid, .deploy-steps { grid-template-columns: 1fr 1fr; }
+      .hero-stats { flex-direction: column; gap: 24px; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .nav-links.show { display: flex; position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; background: rgba(10,14,26,0.97); backdrop-filter: blur(20px); padding: 20px 24px; gap: 12px; border-bottom: 1px solid var(--border); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* Hamburger */
+    .hamburger { display: none; flex-direction: column; gap: 4px; cursor: pointer; padding: 8px; z-index: 101; }
+    .hamburger span { display: block; width: 20px; height: 2px; background: var(--text); border-radius: 1px; transition: var(--transition); }
+
+    /* Animations */
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    .animate { animation: fadeInUp 0.6s ease forwards; }
+    .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="container nav-inner">
+    <div class="nav-brand">
+      <img src="logo.png" alt="QShield AI" />
+      <span>QShield AI</span>
+    </div>
+    <div class="nav-links" id="navLinks">
+      <a href="#features">Features</a>
+      <a href="#sectors">Sectors</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#training">Training</a>
+      <a href="#deployment">Deployment</a>
+      <a href="#gartner">Capabilities</a>
+      <a href="http://localhost:3000" class="btn btn-primary">Launch Platform →</a>
+    </div>
+    <div class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('show')">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-badge"><span class="dot"></span> India's First Quantum-Safe DPDP Compliance Platform</div>
+    <h1>
+      <span class="gradient">Quantum-Safe</span> AI-Powered<br />
+      Compliance & Governance
+    </h1>
+    <p>
+      Enterprise-grade consent management, GRC, risk assessment, and data protection — 
+      fully compliant with India's Digital Personal Data Protection Act, 2023. 
+      Built with RAG AI and quantum-resistant cryptography.
+    </p>
+    <div class="hero-actions">
+      <a href="http://localhost:3000" class="btn btn-primary btn-lg">🚀 Launch Platform</a>
+      <a href="#features" class="btn btn-outline btn-lg">Explore Features</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="number">19+</div><div class="label">Regulated Sectors</div></div>
+      <div class="hero-stat"><div class="number">36</div><div class="label">Database Tables</div></div>
+      <div class="hero-stat"><div class="number">23</div><div class="label">Languages</div></div>
+      <div class="hero-stat"><div class="number">100%</div><div class="label">DPDP Compliant</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="container">
+    <div class="section-title">
+      <div class="overline">Platform Capabilities</div>
+      <h2>Enterprise-Grade Compliance Engine</h2>
+      <p>Every module you need for complete DPDP Act 2023 compliance — from consent capture to AI-powered risk intelligence</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card"><div class="feature-icon">🛡️</div><h3>Consent Lifecycle</h3><p>Complete consent capture, management, and withdrawal across text, voice, OTP, biometric, and digital signature modes. Dark pattern prevention built-in.</p></div>
+      <div class="feature-card"><div class="feature-icon">🎤</div><h3>Voice Consent</h3><p>Real-time speech recognition supporting all 22 Indian languages + English. Web Speech API with live transcript, intent classification, and SpeechSynthesis.</p></div>
+      <div class="feature-card"><div class="feature-icon">📋</div><h3>Policy Engine</h3><p>ISO 27701-aligned policy lifecycle management with Deloitte/EY-grade policy statements. 14+ preset DPDP policies, CRUD, PDF export, version control.</p></div>
+      <div class="feature-card"><div class="feature-icon">🔥</div><h3>Risk & GRC</h3><p>ISO 27001 + ISO 31000 risk register with 5×5 heatmap, auto-seeded DPDP risks, sector analysis, mitigation tracking, and compliance framework mapping.</p></div>
+      <div class="feature-card"><div class="feature-icon">🤖</div><h3>RAG AI Assistant</h3><p>AI-powered compliance chatbot with DPDP Act knowledge base covering all sections, penalties, cross-border rules, and best practices. Retrieval-augmented generation.</p></div>
+      <div class="feature-card"><div class="feature-icon">📊</div><h3>Stakeholder Dashboards</h3><p>Role-specific dashboards for DPO, CTO/CISO, Auditor, and DPDP Board regulators. Drill-down analytics, pie charts, trend graphs, and predictive indicators.</p></div>
+      <div class="feature-card"><div class="feature-icon">🔒</div><h3>Quantum-Safe Security</h3><p>Crypto-agility ready for post-quantum algorithms. SHA-256 tamper-proof audit logs, consent artifact hashing, and digital certificate management.</p></div>
+      <div class="feature-card"><div class="feature-icon">🌐</div><h3>Multilingual</h3><p>Full auto-translation to 22+ Indian languages. Global language selector changes all UI elements — sidebar, menus, breach notifications, consent purposes.</p></div>
+      <div class="feature-card"><div class="feature-icon">📝</div><h3>Self-Assessment</h3><p>Sector-specific MCQ assessments with explained questions in audio and text. Compliance scoring and gap analysis reports for auditors.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTORS -->
+<section id="sectors" style="background: var(--bg-2);">
+  <div class="container">
+    <div class="section-title">
+      <div class="overline">Industry Coverage</div>
+      <h2>All 19 DPDP-Regulated Sectors</h2>
+      <p>Pre-configured compliance templates, consent forms, and risk profiles for every sector covered under the DPDP Act 2023</p>
+    </div>
+    <div class="sectors-grid">
+      <div class="sector-pill"><span class="emoji">🏦</span>BFSI</div>
+      <div class="sector-pill"><span class="emoji">🏥</span>Healthcare</div>
+      <div class="sector-pill"><span class="emoji">📱</span>Telecom</div>
+      <div class="sector-pill"><span class="emoji">🛡️</span>Insurance</div>
+      <div class="sector-pill"><span class="emoji">🛒</span>E-Commerce</div>
+      <div class="sector-pill"><span class="emoji">🏛️</span>Government</div>
+      <div class="sector-pill"><span class="emoji">🎓</span>Education</div>
+      <div class="sector-pill"><span class="emoji">💼</span>Employment</div>
+      <div class="sector-pill"><span class="emoji">👥</span>Social Media</div>
+      <div class="sector-pill"><span class="emoji">📈</span>Fintech</div>
+      <div class="sector-pill"><span class="emoji">💳</span>Digital Lending</div>
+      <div class="sector-pill"><span class="emoji">🏢</span>NBFC</div>
+      <div class="sector-pill"><span class="emoji">💰</span>Payments</div>
+      <div class="sector-pill"><span class="emoji">⚡</span>Utilities</div>
+      <div class="sector-pill"><span class="emoji">🚚</span>Logistics</div>
+      <div class="sector-pill"><span class="emoji">✈️</span>Travel</div>
+      <div class="sector-pill"><span class="emoji">📺</span>Media & Ads</div>
+      <div class="sector-pill"><span class="emoji">🏠</span>Real Estate</div>
+      <div class="sector-pill"><span class="emoji">🌾</span>Agriculture</div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPLIANCE STANDARDS -->
+<section>
+  <div class="container">
+    <div class="section-title">
+      <div class="overline">Compliance Framework</div>
+      <h2>Built on Global Standards</h2>
+    </div>
+    <div class="compliance-grid">
+      <div class="compliance-card"><span class="badge">🇮🇳</span><h4>DPDP Act 2023</h4><p>Full compliance with India's Digital Personal Data Protection Act</p></div>
+      <div class="compliance-card"><span class="badge">🇪🇺</span><h4>GDPR</h4><p>European General Data Protection Regulation alignment</p></div>
+      <div class="compliance-card"><span class="badge">🔒</span><h4>ISO 27001</h4><p>Information Security Management System standard</p></div>
+      <div class="compliance-card"><span class="badge">📊</span><h4>ISO 31000</h4><p>Risk Management principles and guidelines</p></div>
+      <div class="compliance-card"><span class="badge">🛡️</span><h4>ISO 27701</h4><p>Privacy Information Management System</p></div>
+      <div class="compliance-card"><span class="badge">🏥</span><h4>ISO 27799</h4><p>Health informatics security management</p></div>
+      <div class="compliance-card"><span class="badge">⚛️</span><h4>NIST PQC</h4><p>Post-Quantum Cryptography standards readiness</p></div>
+      <div class="compliance-card"><span class="badge">📋</span><h4>SOC 2</h4><p>Service Organization Control reporting</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" style="background: var(--bg-2);">
+  <div class="container">
+    <div class="section-title">
+      <div class="overline">Pricing Plans</div>
+      <h2>Choose Your Plan</h2>
+      <p>Flexible pricing for startups, enterprises, and government organizations</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <h3>Starter</h3>
+        <div class="desc">For startups and small businesses</div>
+        <div class="price">₹49,999<span>/yr</span></div>
+        <ul>
+          <li>Up to 3 sectors</li>
+          <li>Basic consent management</li>
+          <li>5,000 consent records/month</li>
+          <li>Email support</li>
+          <li>Standard dashboards</li>
+          <li>Single language</li>
+          <li>Community access</li>
+        </ul>
+        <a href="#contact" class="btn btn-outline" style="width:100%;justify-content:center;">Get Started</a>
+      </div>
+      <div class="price-card featured">
+        <h3>Enterprise</h3>
+        <div class="desc">For mid to large organizations</div>
+        <div class="price">₹2,99,999<span>/yr</span></div>
+        <ul>
+          <li>All 19 sectors</li>
+          <li>Full GRC + Risk engine</li>
+          <li>Unlimited consent records</li>
+          <li>RAG AI Assistant</li>
+          <li>Voice consent (22 languages)</li>
+          <li>Policy engine + ISO lifecycle</li>
+          <li>Priority support + SLA</li>
+          <li>Custom integrations</li>
+        </ul>
+        <a href="#contact" class="btn btn-primary" style="width:100%;justify-content:center;">Contact Sales</a>
+      </div>
+      <div class="price-card">
+        <h3>Government</h3>
+        <div class="desc">For central & state agencies</div>
+        <div class="price">Custom</div>
+        <ul>
+          <li>National-scale deployment</li>
+          <li>Air-gapped installation</li>
+          <li>Quantum-safe cryptography</li>
+          <li>DPDP Board integration</li>
+          <li>On-premise / sovereign cloud</li>
+          <li>Dedicated support team</li>
+          <li>Custom compliance modules</li>
+          <li>24/7 NOC monitoring</li>
+        </ul>
+        <a href="#contact" class="btn btn-outline" style="width:100%;justify-content:center;">Request RFP</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRAINING -->
+<section id="training">
+  <div class="container">
+    <div class="section-title">
+      <div class="overline">Training & Certification</div>
+      <h2>Learn QShield AI</h2>
+      <p>Comprehensive training modules for administrators, DPOs, auditors, and end users</p>
+    </div>
+    <div class="training-grid">
+      <div class="training-card">
+        <h4>🎓 Administrator Training</h4>
+        <p>Complete platform setup, configuration, and management</p>
+        <ul class="module-list">
+          <li>Module 1: Platform Architecture & Installation</li>
+          <li>Module 2: Database Setup & Configuration</li>
+          <li>Module 3: User Management & RBAC</li>
+          <li>Module 4: Sector Configuration</li>
+          <li>Module 5: API Integration Guide</li>
+          <li>Module 6: Backup & Disaster Recovery</li>
+        </ul>
+      </div>
+      <div class="training-card">
+        <h4>🛡️ DPO & Compliance Training</h4>
+        <p>DPDP Act compliance workflows and best practices</p>
+        <ul class="module-list">
+          <li>Module 1: DPDP Act Overview & Key Provisions</li>
+          <li>Module 2: Consent Lifecycle Management</li>
+          <li>Module 3: Breach Notification Workflows</li>
+          <li>Module 4: Data Subject Rights Management</li>
+          <li>Module 5: Risk Assessment & Mitigation</li>
+          <li>Module 6: Audit Trail & Certification</li>
+        </ul>
+      </div>
+      <div class="training-card">
+        <h4>📊 Auditor Training</h4>
+        <p>Compliance audit, reporting, and certification</p>
+        <ul class="module-list">
+          <li>Module 1: Compliance Dashboard Navigation</li>
+          <li>Module 2: Gap Analysis Report Generation</li>
+          <li>Module 3: Policy Review & Assessment</li>
+          <li>Module 4: Risk Register Audit</li>
+          <li>Module 5: Certificate Issuance</li>
+        </ul>
+      </div>
+      <div class="training-card">
+        <h4>🏢 Sector-Specific Training</h4>
+        <p>Industry-specific compliance workflows</p>
+        <ul class="module-list">
+          <li>BFSI: KYC, RBI, Credit Bureau Integration</li>
+          <li>Healthcare: ABDM, Medical Records, Telemedicine</li>
+          <li>Telecom: TRAI, CDR, Location Data</li>
+          <li>Government: Aadhaar Auth, DBT, e-Governance</li>
+          <li>Education: Student Records, Ed-Tech Compliance</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPLOYMENT -->
+<section id="deployment" style="background: var(--bg-2);">
+  <div class="container">
+    <div class="section-title">
+      <div class="overline">Get Started</div>
+      <h2>Deployment Guide</h2>
+      <p>Deploy QShield AI in 4 simple steps — on-premise, cloud, or hybrid</p>
+    </div>
+    <div class="deploy-steps">
+      <div class="deploy-step">
+        <div class="step-num">1</div>
+        <h4>Prerequisites</h4>
+        <p>Java 17+, Node.js 18+, 8GB RAM, 50GB storage. PostgreSQL or SQLite.</p>
+      </div>
+      <div class="deploy-step">
+        <div class="step-num">2</div>
+        <h4>Backend Setup</h4>
+        <p>Clone repo → <code>./gradlew bootRun</code> → API server starts on port 9090.</p>
+      </div>
+      <div class="deploy-step">
+        <div class="step-num">3</div>
+        <h4>Frontend Setup</h4>
+        <p><code>npm install → npm run dev</code> → Web UI available on port 3000.</p>
+      </div>
+      <div class="deploy-step">
+        <div class="step-num">4</div>
+        <h4>Configure & Launch</h4>
+        <p>Select sectors, configure policies, seed risk register, create users. Ready!</p>
+      </div>
+    </div>
+
+    <div style="margin-top: 40px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px;">
+      <h4 style="font-family: 'Outfit'; font-size: 16px; margin-bottom: 16px;">📋 Detailed Deployment Commands</h4>
+      <pre style="background: var(--bg); padding: 20px; border-radius: 8px; overflow-x: auto; font-size: 13px; line-height: 2; color: var(--text-2);">
+<span style="color: var(--text-3);"># 1. Clone the repository</span>
+<span style="color: var(--success);">git clone</span> https://github.com/qshield-ai/platform.git
+<span style="color: var(--success);">cd</span> platform
+
+<span style="color: var(--text-3);"># 2. Start Backend (Spring Boot + SQLite)</span>
+<span style="color: var(--success);">cd</span> ucm-backend
+<span style="color: var(--success);">./gradlew</span> bootRun
+<span style="color: var(--text-3);"># API available at http://localhost:9090</span>
+
+<span style="color: var(--text-3);"># 3. Start Frontend (Vite + React)</span>
+<span style="color: var(--success);">cd</span> ../ucm-web
+<span style="color: var(--success);">npm</span> install
+<span style="color: var(--success);">npm</span> run dev
+<span style="color: var(--text-3);"># UI available at http://localhost:3000</span>
+
+<span style="color: var(--text-3);"># 4. Access the platform</span>
+<span style="color: var(--success);">open</span> http://localhost:3000
+      </pre>
+    </div>
+  </div>
+</section>
+
+<!-- GARTNER -->
+<section id="gartner">
+  <div class="container">
+    <div class="section-title">
+      <div class="overline">Market Position</div>
+      <h2>Gartner Magic Quadrant Positioning</h2>
+      <p>QShield AI's capability positioning for Privacy Management and GRC tools</p>
+    </div>
+    <div class="gartner-section">
+      <div class="gartner-grid">
+        <div class="gartner-matrix">
+          <div class="quadrant q-tl">Challengers</div>
+          <div class="quadrant q-tr">Leaders<div class="dot"></div><div class="dot-label">QShield AI</div></div>
+          <div class="quadrant q-bl">Niche Players</div>
+          <div class="quadrant q-br">Visionaries</div>
+        </div>
+        <div>
+          <h3 style="font-family: 'Outfit'; font-size: 22px; margin-bottom: 20px;">Why QShield AI Qualifies as a Leader</h3>
+          <div style="color: var(--text-2); font-size: 14px; line-height: 2;">
+            <p style="margin-bottom: 16px;"><strong style="color: var(--text);">Completeness of Vision:</strong> QShield AI is the only platform offering unified consent management, GRC, AI-driven compliance, quantum-safe cryptography, and multilingual support — purpose-built for India's DPDP Act with coverage across all 19 regulated sectors.</p>
+            <p style="margin-bottom: 16px;"><strong style="color: var(--text);">Ability to Execute:</strong> Production-ready architecture with 36 database tables, 15+ REST APIs, real-time voice consent, RAG AI chatbot, and ISO-aligned policy engine. Supports on-premise, cloud, and air-gapped deployments.</p>
+            <p><strong style="color: var(--text);">Key Differentiators:</strong></p>
+            <ul style="margin-top: 8px; padding-left: 20px; color: var(--text-2);">
+              <li>Only platform with quantum-safe crypto-agility</li>
+              <li>Real Web Speech API voice consent in 22 languages</li>
+              <li>RAG AI-powered compliance chatbot</li>
+              <li>ISO 27001 + ISO 31000 integrated risk register</li>
+              <li>Deloitte/EY-grade policy templates</li>
+              <li>MS Office-style enterprise UX</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section>
+  <div class="container">
+    <div class="cta-section">
+      <h2>Ready to Achieve 100% DPDP Compliance?</h2>
+      <p>Join India's leading organizations in adopting quantum-safe, AI-powered compliance</p>
+      <div style="display: flex; gap: 16px; justify-content: center;">
+        <a href="http://localhost:3000" class="btn btn-primary btn-lg">🚀 Launch Platform</a>
+        <a href="#pricing" class="btn btn-outline btn-lg" style="border-color: #fff; color: #fff;">View Pricing</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px;">
+          <img src="logo.png" alt="" style="height: 30px; border-radius: 6px;" />
+          <span style="font-family: 'Outfit'; font-weight: 700; font-size: 18px;">QShield AI</span>
+        </div>
+        <p>India's first quantum-safe, AI-powered DPDP Act 2023 compliance platform. Enterprise-grade GRC, consent management, and data protection.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <a href="#features">Features</a>
+        <a href="#sectors">Sectors</a>
+        <a href="#pricing">Pricing</a>
+        <a href="http://localhost:3000">Launch</a>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <a href="#training">Training</a>
+        <a href="#deployment">Deployment</a>
+        <a href="#gartner">Capabilities</a>
+        <a href="#">API Docs</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="#">sales@qshield.ai</a>
+        <a href="#">support@qshield.ai</a>
+        <a href="#">+91 11-4000-0000</a>
+        <a href="#">New Delhi, India</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 QShield AI. All rights reserved. Quantum-Safe Intelligent Compliance Platform.</span>
+      <span>DPDP Act 2023 • ISO 27001 • ISO 31000 • GDPR</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Scroll-reveal animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('section, .feature-card, .price-card, .sector-pill, .compliance-card, .training-card, .deploy-step').forEach(el => {
+  el.classList.add('reveal');
+  observer.observe(el);
+});
+
+// Close mobile nav on link click
+document.querySelectorAll('#navLinks a').forEach(link => {
+  link.addEventListener('click', () => {
+    document.getElementById('navLinks').classList.remove('show');
+  });
+});
+
+// Navbar background on scroll
+window.addEventListener('scroll', () => {
+  const nav = document.querySelector('nav');
+  nav.style.background = window.scrollY > 50 ? 'rgba(10,14,26,0.95)' : 'rgba(10,14,26,0.85)';
+});
+</script>
+
+</body>
+</html>

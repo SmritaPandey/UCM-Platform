@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QShield AI — Product Data Sheet</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0a0e1a; --surface: #111827; --surface-2: #1a1f36;
+      --primary: #3b82f6; --accent: #8b5cf6; --success: #22c55e;
+      --text: #f1f5f9; --text-2: #94a3b8; --text-3: #64748b;
+      --border: rgba(148,163,184,0.15);
+      --gradient: linear-gradient(135deg, #3b82f6, #8b5cf6);
+    }
+    html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); }
+
+    .page { width: 210mm; min-height: 297mm; margin: 0 auto; padding: 0; background: var(--bg); position: relative; overflow: hidden; page-break-after: always; }
+    .page-inner { padding: 32px 36px; position: relative; z-index: 2; }
+
+    /* Page 1 */
+    .page-bg-glow { position: absolute; top: -100px; right: -100px; width: 500px; height: 500px; background: radial-gradient(circle, rgba(59,130,246,0.15), transparent 70%); pointer-events: none; z-index: 1; }
+    .page-bg-glow-2 { position: absolute; bottom: -80px; left: -80px; width: 400px; height: 400px; background: radial-gradient(circle, rgba(139,92,246,0.1), transparent 70%); pointer-events: none; z-index: 1; }
+
+    /* Header */
+    .ds-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+    .ds-logo { display: flex; align-items: center; gap: 12px; }
+    .ds-logo img { height: 40px; border-radius: 8px; }
+    .ds-logo span { font-family: 'Outfit'; font-weight: 800; font-size: 24px; background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .ds-tagline { font-size: 10px; color: var(--text-3); text-transform: uppercase; letter-spacing: 2px; font-weight: 600; }
+    .ds-badge { display: inline-block; padding: 4px 12px; background: var(--gradient); border-radius: 20px; font-size: 9px; font-weight: 700; color: #fff; letter-spacing: 1px; }
+
+    /* Hero section */
+    .ds-hero { background: linear-gradient(135deg, rgba(59,130,246,0.08), rgba(139,92,246,0.08)); border: 1px solid var(--border); border-radius: 16px; padding: 28px 32px; margin-bottom: 24px; position: relative; overflow: hidden; }
+    .ds-hero::before { content: ''; position: absolute; top: 0; right: 0; width: 300px; height: 100%; background: url('assets/hero-banner.png') center/cover no-repeat; opacity: 0.3; pointer-events: none; }
+    .ds-hero h1 { font-family: 'Outfit'; font-size: 28px; font-weight: 900; line-height: 1.2; margin-bottom: 10px; }
+    .ds-hero h1 .g { background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .ds-hero p { font-size: 12px; color: var(--text-2); max-width: 500px; line-height: 1.7; }
+
+    /* Stats bar */
+    .ds-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 24px; }
+    .ds-stat { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; text-align: center; }
+    .ds-stat .num { font-family: 'Outfit'; font-size: 26px; font-weight: 800; background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .ds-stat .lbl { font-size: 9px; color: var(--text-3); text-transform: uppercase; letter-spacing: 1px; margin-top: 2px; }
+
+    /* Features grid */
+    .ds-section-title { font-family: 'Outfit'; font-size: 16px; font-weight: 700; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+    .ds-section-title .bar { width: 3px; height: 18px; background: var(--gradient); border-radius: 2px; }
+    .ds-features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 24px; }
+    .ds-feature { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+    .ds-feature .icon { font-size: 20px; margin-bottom: 6px; }
+    .ds-feature h4 { font-size: 11px; font-weight: 700; margin-bottom: 4px; font-family: 'Outfit'; }
+    .ds-feature p { font-size: 9px; color: var(--text-2); line-height: 1.5; }
+
+    /* Compliance badges */
+    .ds-compliance { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 0; }
+    .ds-comp-badge { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 10px; text-align: center; }
+    .ds-comp-badge .emoji { font-size: 18px; display: block; margin-bottom: 3px; }
+    .ds-comp-badge .name { font-size: 10px; font-weight: 700; }
+    .ds-comp-badge .desc { font-size: 8px; color: var(--text-3); }
+
+    /* Page 2 */
+    /* Pricing */
+    .ds-pricing { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 24px; }
+    .ds-price-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px; text-align: center; position: relative; }
+    .ds-price-card.featured { border-color: var(--primary); box-shadow: 0 0 20px rgba(59,130,246,0.2); }
+    .ds-price-card.featured::before { content: 'MOST POPULAR'; position: absolute; top: -10px; left: 50%; transform: translateX(-50%); padding: 3px 12px; background: var(--gradient); color: #fff; font-size: 8px; font-weight: 700; border-radius: 10px; letter-spacing: 1px; }
+    .ds-price-card h3 { font-family: 'Outfit'; font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+    .ds-price-card .price { font-family: 'Outfit'; font-size: 24px; font-weight: 900; background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin: 6px 0; }
+    .ds-price-card .price small { font-size: 11px; color: var(--text-3); -webkit-text-fill-color: var(--text-3); }
+    .ds-price-card .desc { font-size: 9px; color: var(--text-3); margin-bottom: 10px; }
+    .ds-price-card ul { list-style: none; text-align: left; }
+    .ds-price-card li { font-size: 9px; color: var(--text-2); padding: 3px 0; display: flex; gap: 5px; align-items: flex-start; }
+    .ds-price-card li::before { content: '✓'; color: var(--success); font-weight: 700; font-size: 10px; }
+
+    /* Sectors grid */
+    .ds-sectors { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 24px; }
+    .ds-sector { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 8px 6px; text-align: center; font-size: 9px; font-weight: 500; }
+    .ds-sector .emoji { font-size: 16px; display: block; margin-bottom: 2px; }
+
+    /* Deployment */
+    .ds-deploy { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 24px; }
+    .ds-deploy-step { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px; text-align: center; }
+    .ds-deploy-step .step-n { width: 24px; height: 24px; border-radius: 50%; background: var(--gradient); color: #fff; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin: 0 auto 6px; }
+    .ds-deploy-step h4 { font-size: 10px; font-weight: 700; margin-bottom: 3px; }
+    .ds-deploy-step p { font-size: 8px; color: var(--text-3); }
+
+    /* CTA */
+    .ds-cta { background: linear-gradient(135deg, #1e3a8a, #5b21b6); border-radius: 14px; padding: 24px 28px; text-align: center; }
+    .ds-cta h3 { font-family: 'Outfit'; font-size: 18px; font-weight: 800; margin-bottom: 6px; }
+    .ds-cta p { font-size: 11px; color: var(--text-2); margin-bottom: 14px; }
+    .ds-cta-btns { display: flex; gap: 12px; justify-content: center; }
+    .ds-cta-btn { padding: 8px 20px; border-radius: 8px; font-size: 11px; font-weight: 700; border: none; cursor: pointer; font-family: 'Inter'; }
+    .ds-cta-btn.pri { background: var(--gradient); color: #fff; }
+    .ds-cta-btn.sec { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.3); }
+
+    /* Footer */
+    .ds-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 16px; margin-top: 20px; border-top: 1px solid var(--border); }
+    .ds-footer span { font-size: 8px; color: var(--text-3); }
+    .ds-footer .contact { text-align: right; }
+    .ds-footer .contact div { font-size: 8px; color: var(--text-3); }
+
+    /* Architecture visual */
+    .ds-arch { margin-bottom: 24px; text-align: center; }
+    .ds-arch img { max-width: 100%; height: 140px; object-fit: contain; border-radius: 12px; opacity: 0.85; }
+
+    /* Print styles */
+    @media print {
+      body { background: var(--bg) !important; }
+      .page { page-break-after: always; margin: 0; box-shadow: none; }
+      .no-print { display: none !important; }
+    }
+
+    /* Screen styles */
+    @media screen {
+      body { padding: 20px; background: #050810; }
+      .page { box-shadow: 0 0 60px rgba(59,130,246,0.1); margin-bottom: 40px; border-radius: 8px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ========== PAGE 1 ========== -->
+<div class="page">
+  <div class="page-bg-glow"></div>
+  <div class="page-bg-glow-2"></div>
+  <div class="page-inner">
+
+    <!-- Header -->
+    <div class="ds-header">
+      <div class="ds-logo">
+        <img src="logo.png" alt="QShield AI" />
+        <span>QShield AI</span>
+      </div>
+      <div style="text-align: right;">
+        <div class="ds-badge">PRODUCT DATA SHEET</div>
+        <div class="ds-tagline" style="margin-top: 6px;">Quantum-Safe Compliance Platform</div>
+      </div>
+    </div>
+
+    <!-- Hero -->
+    <div class="ds-hero">
+      <h1><span class="g">Quantum-Safe</span> AI-Powered<br/>Compliance & Governance</h1>
+      <p>India's first quantum-safe, AI-powered DPDP Act 2023 compliance platform. Enterprise-grade consent management, GRC, risk assessment, and data protection — built with RAG AI and quantum-resistant cryptography for all 19 regulated sectors.</p>
+    </div>
+
+    <!-- Stats -->
+    <div class="ds-stats">
+      <div class="ds-stat"><div class="num">19+</div><div class="lbl">Regulated Sectors</div></div>
+      <div class="ds-stat"><div class="num">23</div><div class="lbl">Languages</div></div>
+      <div class="ds-stat"><div class="num">100%</div><div class="lbl">DPDP Compliant</div></div>
+      <div class="ds-stat"><div class="num">15+</div><div class="lbl">REST APIs</div></div>
+    </div>
+
+    <!-- Core Features -->
+    <div class="ds-section-title"><span class="bar"></span>Core Platform Capabilities</div>
+    <div class="ds-features">
+      <div class="ds-feature">
+        <div class="icon">🛡️</div>
+        <h4>Consent Lifecycle</h4>
+        <p>Complete consent capture, management & withdrawal — text, voice, OTP, biometric, digital signature. Dark pattern prevention built-in.</p>
+      </div>
+      <div class="ds-feature">
+        <div class="icon">🎤</div>
+        <h4>Voice Consent</h4>
+        <p>Real-time speech recognition in all 22 Indian languages + English. Web Speech API with live transcript & intent classification.</p>
+      </div>
+      <div class="ds-feature">
+        <div class="icon">📋</div>
+        <h4>Policy Engine</h4>
+        <p>ISO 27701-aligned policy lifecycle. 14+ preset DPDP policies, CRUD operations, PDF export, and version control.</p>
+      </div>
+      <div class="ds-feature">
+        <div class="icon">🔥</div>
+        <h4>Risk & GRC</h4>
+        <p>ISO 27001 + 31000 risk register with 5×5 heatmap, auto-seeded DPDP risks, sector analysis & mitigation tracking.</p>
+      </div>
+      <div class="ds-feature">
+        <div class="icon">🤖</div>
+        <h4>RAG AI Assistant</h4>
+        <p>AI compliance chatbot with full DPDP Act knowledge — sections, penalties, cross-border rules. Retrieval-augmented generation.</p>
+      </div>
+      <div class="ds-feature">
+        <div class="icon">📊</div>
+        <h4>Stakeholder Dashboards</h4>
+        <p>Role-specific dashboards for DPO, CTO/CISO, Auditor & DPDP Board. Drill-down analytics, charts & predictive indicators.</p>
+      </div>
+      <div class="ds-feature">
+        <div class="icon">🔒</div>
+        <h4>Quantum-Safe Security</h4>
+        <p>Crypto-agility for post-quantum algorithms. SHA-256 tamper-proof audit logs, consent hashing & certificate management.</p>
+      </div>
+      <div class="ds-feature">
+        <div class="icon">🌐</div>
+        <h4>Multilingual UI</h4>
+        <p>Auto-translation to 22+ Indian languages. Global language selector for sidebar, menus, notifications & consent forms.</p>
+      </div>
+      <div class="ds-feature">
+        <div class="icon">📝</div>
+        <h4>Self-Assessment</h4>
+        <p>Sector-specific MCQ assessments with audio & text explanations. Compliance scoring and gap analysis for auditors.</p>
+      </div>
+    </div>
+
+    <!-- Compliance Standards -->
+    <div class="ds-section-title"><span class="bar"></span>Compliance Standards</div>
+    <div class="ds-compliance">
+      <div class="ds-comp-badge"><span class="emoji">🇮🇳</span><div class="name">DPDP Act 2023</div><div class="desc">Full India DPP Compliance</div></div>
+      <div class="ds-comp-badge"><span class="emoji">🇪🇺</span><div class="name">GDPR</div><div class="desc">EU Data Protection</div></div>
+      <div class="ds-comp-badge"><span class="emoji">🔒</span><div class="name">ISO 27001</div><div class="desc">Info Security Mgmt</div></div>
+      <div class="ds-comp-badge"><span class="emoji">📊</span><div class="name">ISO 31000</div><div class="desc">Risk Management</div></div>
+      <div class="ds-comp-badge"><span class="emoji">🛡️</span><div class="name">ISO 27701</div><div class="desc">Privacy Info Mgmt</div></div>
+      <div class="ds-comp-badge"><span class="emoji">🏥</span><div class="name">ISO 27799</div><div class="desc">Health Info Security</div></div>
+      <div class="ds-comp-badge"><span class="emoji">⚛️</span><div class="name">NIST PQC</div><div class="desc">Post-Quantum Ready</div></div>
+      <div class="ds-comp-badge"><span class="emoji">📋</span><div class="name">SOC 2</div><div class="desc">Service Org Control</div></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ========== PAGE 2 ========== -->
+<div class="page">
+  <div class="page-bg-glow" style="top: auto; bottom: -100px; right: auto; left: -100px;"></div>
+  <div class="page-bg-glow-2" style="bottom: auto; top: -80px; left: auto; right: -80px;"></div>
+  <div class="page-inner">
+
+    <!-- Header P2 -->
+    <div class="ds-header">
+      <div class="ds-logo">
+        <img src="logo.png" alt="QShield AI" />
+        <span>QShield AI</span>
+      </div>
+      <div class="ds-tagline">Pricing · Sectors · Deployment</div>
+    </div>
+
+    <!-- Pricing -->
+    <div class="ds-section-title"><span class="bar"></span>Pricing Plans</div>
+    <div class="ds-pricing">
+      <div class="ds-price-card">
+        <h3>Starter</h3>
+        <div class="desc">Startups & Small Business</div>
+        <div class="price">₹49,999<small>/yr</small></div>
+        <ul>
+          <li>Up to 3 sectors</li>
+          <li>Basic consent management</li>
+          <li>5,000 consent records/month</li>
+          <li>Email support</li>
+          <li>Standard dashboards</li>
+          <li>Single language</li>
+          <li>Community access</li>
+        </ul>
+      </div>
+      <div class="ds-price-card featured">
+        <h3>Enterprise</h3>
+        <div class="desc">Mid to Large Organizations</div>
+        <div class="price">₹2,99,999<small>/yr</small></div>
+        <ul>
+          <li>All 19 sectors</li>
+          <li>Full GRC + Risk engine</li>
+          <li>Unlimited consent records</li>
+          <li>RAG AI Assistant</li>
+          <li>Voice consent (22 languages)</li>
+          <li>Policy engine + ISO lifecycle</li>
+          <li>Priority support + SLA</li>
+          <li>Custom integrations</li>
+        </ul>
+      </div>
+      <div class="ds-price-card">
+        <h3>Government</h3>
+        <div class="desc">Central & State Agencies</div>
+        <div class="price">Custom</div>
+        <ul>
+          <li>National-scale deployment</li>
+          <li>Air-gapped installation</li>
+          <li>Quantum-safe cryptography</li>
+          <li>DPDP Board integration</li>
+          <li>On-premise / sovereign cloud</li>
+          <li>Dedicated support team</li>
+          <li>Custom compliance modules</li>
+          <li>24/7 NOC monitoring</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Sectors -->
+    <div class="ds-section-title"><span class="bar"></span>19 DPDP-Regulated Sectors Covered</div>
+    <div class="ds-sectors">
+      <div class="ds-sector"><span class="emoji">🏦</span>BFSI</div>
+      <div class="ds-sector"><span class="emoji">🏥</span>Healthcare</div>
+      <div class="ds-sector"><span class="emoji">📱</span>Telecom</div>
+      <div class="ds-sector"><span class="emoji">🛡️</span>Insurance</div>
+      <div class="ds-sector"><span class="emoji">🛒</span>E-Commerce</div>
+      <div class="ds-sector"><span class="emoji">🏛️</span>Government</div>
+      <div class="ds-sector"><span class="emoji">🎓</span>Education</div>
+      <div class="ds-sector"><span class="emoji">💼</span>Employment</div>
+      <div class="ds-sector"><span class="emoji">👥</span>Social Media</div>
+      <div class="ds-sector"><span class="emoji">📈</span>Fintech</div>
+      <div class="ds-sector"><span class="emoji">💳</span>Digital Lending</div>
+      <div class="ds-sector"><span class="emoji">🏢</span>NBFC</div>
+      <div class="ds-sector"><span class="emoji">💰</span>Payments</div>
+      <div class="ds-sector"><span class="emoji">⚡</span>Utilities</div>
+      <div class="ds-sector"><span class="emoji">🚚</span>Logistics</div>
+      <div class="ds-sector"><span class="emoji">✈️</span>Travel</div>
+      <div class="ds-sector"><span class="emoji">📺</span>Media & Ads</div>
+      <div class="ds-sector"><span class="emoji">🏠</span>Real Estate</div>
+      <div class="ds-sector"><span class="emoji">🌾</span>Agriculture</div>
+    </div>
+
+    <!-- Deployment -->
+    <div class="ds-section-title"><span class="bar"></span>Deployment in 4 Steps</div>
+    <div class="ds-deploy">
+      <div class="ds-deploy-step">
+        <div class="step-n">1</div>
+        <h4>Prerequisites</h4>
+        <p>Java 17+, Node.js 18+, 8GB RAM, 50GB storage</p>
+      </div>
+      <div class="ds-deploy-step">
+        <div class="step-n">2</div>
+        <h4>Backend Setup</h4>
+        <p>Spring Boot API server on port 9090</p>
+      </div>
+      <div class="ds-deploy-step">
+        <div class="step-n">3</div>
+        <h4>Frontend Setup</h4>
+        <p>React + Vite web UI on port 3000</p>
+      </div>
+      <div class="ds-deploy-step">
+        <div class="step-n">4</div>
+        <h4>Configure & Launch</h4>
+        <p>Select sectors, configure policies, go live</p>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="ds-cta">
+      <h3>Ready to Achieve 100% DPDP Compliance?</h3>
+      <p>Join India's leading organizations in adopting quantum-safe, AI-powered compliance</p>
+      <div class="ds-cta-btns">
+        <button class="ds-cta-btn pri">🚀 Request Demo</button>
+        <button class="ds-cta-btn sec">📞 Contact Sales</button>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="ds-footer">
+      <span>© 2026 QShield AI. All rights reserved. | Quantum-Safe Intelligent Compliance Platform</span>
+      <div class="contact">
+        <div>📧 sales@qshield.ai | 📞 +91 11-4000-0000</div>
+        <div>🌐 www.qshield.ai | 📍 New Delhi, India</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>

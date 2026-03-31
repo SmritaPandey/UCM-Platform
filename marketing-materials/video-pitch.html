@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QShield AI — Video Pitch Deck</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0a0e1a; --surface: #111827; --surface-2: #1a1f36;
+      --primary: #3b82f6; --accent: #8b5cf6; --success: #22c55e; --danger: #ef4444;
+      --text: #f1f5f9; --text-2: #94a3b8; --text-3: #64748b;
+      --border: rgba(148,163,184,0.15);
+      --gradient: linear-gradient(135deg, #3b82f6, #8b5cf6);
+    }
+    html, body { height: 100%; overflow: hidden; }
+    body { font-family: 'Inter', sans-serif; background: #000; color: var(--text); }
+
+    .viewport { width: 100vw; height: 100vh; position: relative; overflow: hidden; }
+
+    /* Slides */
+    .vslide { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; transition: opacity 0.8s ease; }
+    .vslide.active { opacity: 1; visibility: visible; }
+    .vslide-inner { width: 100%; max-width: 1000px; padding: 40px 60px; position: relative; z-index: 2; }
+
+    /* Backgrounds & effects */
+    .vbg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; }
+    .glow { position: absolute; border-radius: 50%; pointer-events: none; }
+    .glow-blue { background: radial-gradient(circle, rgba(59,130,246,0.2), transparent 70%); }
+    .glow-purple { background: radial-gradient(circle, rgba(139,92,246,0.15), transparent 70%); }
+
+    /* Typography */
+    h1 { font-family: 'Outfit'; font-size: clamp(32px, 5vw, 56px); font-weight: 900; line-height: 1.1; text-align: center; }
+    h2 { font-family: 'Outfit'; font-size: clamp(28px, 4vw, 44px); font-weight: 800; line-height: 1.2; }
+    h3 { font-family: 'Outfit'; font-size: 24px; font-weight: 700; }
+    .g { background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .overline { font-size: 12px; text-transform: uppercase; letter-spacing: 3px; color: var(--primary); font-weight: 600; margin-bottom: 10px; }
+    .subtitle { font-size: 18px; color: var(--text-2); line-height: 1.7; text-align: center; max-width: 700px; margin: 12px auto 0; }
+
+    /* Grids */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
+    /* Cards */
+    .vcard { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 22px; text-align: center; opacity: 0; transform: translateY(30px); }
+    .vcard.show { opacity: 1; transform: translateY(0); transition: opacity 0.5s ease, transform 0.5s ease; }
+    .vcard .icon { font-size: 30px; margin-bottom: 8px; }
+    .vcard h4 { font-size: 14px; font-weight: 700; font-family: 'Outfit'; margin-bottom: 4px; }
+    .vcard p { font-size: 11px; color: var(--text-2); }
+
+    /* Stats */
+    .vstat { text-align: center; }
+    .vstat .num { font-family: 'Outfit'; font-size: 44px; font-weight: 900; }
+    .vstat .lbl { font-size: 11px; color: var(--text-3); text-transform: uppercase; letter-spacing: 1px; }
+
+    /* Problem stats */
+    .prob-stat { text-align: center; padding: 16px; }
+    .prob-stat .icon { font-size: 36px; margin-bottom: 8px; }
+    .prob-stat .val { font-family: 'Outfit'; font-size: 32px; font-weight: 800; color: var(--danger); }
+    .prob-stat .lbl { font-size: 11px; color: var(--text-2); }
+
+    /* Badge */
+    .badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 14px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 50px; font-size: 11px; color: var(--text-2); }
+    .badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--success); animation: blink 2s infinite; }
+    @keyframes blink { 0%,100% { opacity:1; } 50% { opacity:0.3; } }
+
+    /* Prices */
+    .vprice { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 24px; text-align: center; }
+    .vprice.feat { border-color: var(--primary); box-shadow: 0 0 25px rgba(59,130,246,0.2); }
+    .vprice h3 { font-size: 18px; }
+    .vprice .price { font-family: 'Outfit'; font-size: 28px; font-weight: 900; margin: 6px 0; }
+    .vprice .price small { font-size: 12px; color: var(--text-3); }
+    .vprice li { font-size: 11px; color: var(--text-2); padding: 3px 0; list-style: none; }
+    .vprice li::before { content: '✓ '; color: var(--success); font-weight: 700; }
+
+    /* Sectors */
+    .vsector { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 10px 6px; text-align: center; font-size: 10px; font-weight: 500; }
+    .vsector .emoji { font-size: 18px; display: block; margin-bottom: 2px; }
+
+    /* CTA buttons */
+    .vcta { display: inline-flex; padding: 14px 36px; background: var(--gradient); border-radius: 10px; font-size: 17px; font-weight: 700; color: #fff; margin: 6px; box-shadow: 0 0 30px rgba(59,130,246,0.3); }
+    .vcta-outline { display: inline-flex; padding: 14px 36px; border: 2px solid rgba(255,255,255,0.3); border-radius: 10px; font-size: 17px; font-weight: 700; color: #fff; margin: 6px; }
+
+    /* Progress bar */
+    .progress-wrap { position: fixed; bottom: 0; left: 0; width: 100%; height: 4px; background: rgba(255,255,255,0.05); z-index: 100; }
+    .progress-bar { height: 100%; background: var(--gradient); width: 0%; transition: width 0.3s linear; }
+
+    /* Controls */
+    .controls { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 100; display: flex; gap: 12px; align-items: center; background: rgba(17,24,39,0.85); backdrop-filter: blur(10px); padding: 6px 18px; border-radius: 50px; border: 1px solid var(--border); }
+    .ctrl-btn { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 14px; display: flex; align-items: center; justify-content: center; }
+    .ctrl-btn:hover { background: var(--primary); border-color: var(--primary); }
+    .ctrl-info { font-size: 11px; color: var(--text-2); min-width: 80px; text-align: center; }
+
+    /* Narration */
+    .narration { position: fixed; bottom: 50px; left: 50%; transform: translateX(-50%); z-index: 90; background: rgba(0,0,0,0.7); backdrop-filter: blur(10px); padding: 10px 28px; border-radius: 8px; max-width: 700px; text-align: center; font-size: 13px; color: var(--text-2); border: 1px solid var(--border); }
+
+    /* Fade-in animation classes */
+    .fi { opacity: 0; transform: translateY(20px); }
+    .fi.show { opacity: 1; transform: translateY(0); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fi-d1 { transition-delay: 0.15s !important; }
+    .fi-d2 { transition-delay: 0.3s !important; }
+    .fi-d3 { transition-delay: 0.45s !important; }
+    .fi-d4 { transition-delay: 0.6s !important; }
+
+    /* Animated counter */
+    @keyframes countUp { from { opacity: 0; transform: scale(0.5); } to { opacity: 1; transform: scale(1); } }
+    .count-up { animation: countUp 0.5s ease forwards; }
+
+    /* Particles */
+    .particles { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+    .particle { position: absolute; width: 3px; height: 3px; background: rgba(59,130,246,0.4); border-radius: 50%; animation: float 8s infinite; }
+    @keyframes float {
+      0% { transform: translateY(0) translateX(0); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translateY(-100vh) translateX(50px); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="viewport" id="viewport">
+
+  <!-- SLIDE 0: Title (0:00 - 0:20) -->
+  <div class="vslide active" data-slide="0" data-duration="20000" data-narration="Welcome to QShield AI — India's first quantum-safe, AI-powered compliance platform.">
+    <div class="vbg" style="background:linear-gradient(135deg,#050810,#0a0e1a 50%,#111827);">
+      <div class="glow glow-blue" style="width:600px;height:600px;top:-200px;right:-100px;"></div>
+      <div class="glow glow-purple" style="width:400px;height:400px;bottom:-100px;left:-50px;"></div>
+      <div class="particles" id="particles0"></div>
+    </div>
+    <div class="vslide-inner" style="text-align:center;">
+      <div class="fi" style="margin-bottom:20px;"><span class="badge"><span class="dot"></span> Investor Pitch 2026</span></div>
+      <div class="fi fi-d1"><img src="logo.png" style="height:80px;border-radius:16px;" /></div>
+      <h1 class="fi fi-d2"><span class="g">QShield AI</span></h1>
+      <p class="subtitle fi fi-d3">India's First Quantum-Safe, AI-Powered<br/>DPDP Act 2023 Compliance Platform</p>
+      <div class="fi fi-d4" style="display:flex;gap:40px;justify-content:center;margin-top:36px;">
+        <div class="vstat"><div class="num g">19+</div><div class="lbl">Sectors</div></div>
+        <div class="vstat"><div class="num g">23</div><div class="lbl">Languages</div></div>
+        <div class="vstat"><div class="num g">100%</div><div class="lbl">DPDP Compliant</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 1: Problem (0:20 - 0:40) -->
+  <div class="vslide" data-slide="1" data-duration="20000" data-narration="India's DPDP Act 2023 is now law. Penalties up to ₹250 crore. 85% of organizations are unprepared. The compliance gap is massive.">
+    <div class="vbg" style="background:var(--bg);">
+      <div class="glow glow-blue" style="width:500px;height:500px;top:-200px;left:-100px;"></div>
+    </div>
+    <div class="vslide-inner">
+      <div class="overline fi" style="text-align:center;">The Problem</div>
+      <h2 class="fi fi-d1" style="text-align:center;">India's Data Privacy <span class="g">Crisis</span></h2>
+      <p class="subtitle fi fi-d2">The DPDP Act 2023 demands immediate action — yet most organizations lack the tools to comply.</p>
+      <div class="grid-4 fi fi-d3" style="margin-top:40px;">
+        <div class="prob-stat vcard"><div class="icon">💸</div><div class="val">₹250Cr</div><div class="lbl">Max Penalty</div></div>
+        <div class="prob-stat vcard"><div class="icon">📊</div><div class="val">85%</div><div class="lbl">Unprepared</div></div>
+        <div class="prob-stat vcard"><div class="icon">⏰</div><div class="val">72 hrs</div><div class="lbl">Breach Window</div></div>
+        <div class="prob-stat vcard"><div class="icon">🏛️</div><div class="val">19</div><div class="lbl">Regulated Sectors</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 2: Solution (0:40 - 1:00) -->
+  <div class="vslide" data-slide="2" data-duration="20000" data-narration="QShield AI solves this with one unified platform — AI-driven consent, GRC, risk engine, and quantum-safe security.">
+    <div class="vbg" style="background:#050810;">
+      <div class="glow glow-purple" style="width:600px;height:600px;top:-100px;right:-100px;"></div>
+      <div class="glow glow-blue" style="width:400px;height:400px;bottom:-100px;left:30%;"></div>
+    </div>
+    <div class="vslide-inner" style="text-align:center;">
+      <div class="overline fi">The Solution</div>
+      <h2 class="fi fi-d1">One Platform. <span class="g">Complete Compliance.</span></h2>
+      <p class="subtitle fi fi-d2">End-to-end DPDP Act compliance with quantum-safe security and AI intelligence.</p>
+      <div class="grid-3 fi fi-d3" style="margin-top:32px;">
+        <div class="vcard"><div class="icon">🛡️</div><h4>Consent Lifecycle</h4><p>Text, voice, OTP, biometric, digital signature</p></div>
+        <div class="vcard"><div class="icon">🤖</div><h4>RAG AI Assistant</h4><p>DPDP Act knowledge chatbot</p></div>
+        <div class="vcard"><div class="icon">🔥</div><h4>Risk & GRC</h4><p>5×5 heatmap, ISO 27001 risk register</p></div>
+        <div class="vcard"><div class="icon">📋</div><h4>Policy Engine</h4><p>14+ DPDP policies, version control</p></div>
+        <div class="vcard"><div class="icon">🎤</div><h4>Voice Consent</h4><p>22 Indian languages recognition</p></div>
+        <div class="vcard"><div class="icon">🔒</div><h4>Quantum-Safe</h4><p>Post-quantum crypto-agility</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 3: Sectors (1:00 - 1:15) -->
+  <div class="vslide" data-slide="3" data-duration="15000" data-narration="QShield AI covers all 19 DPDP-regulated sectors with pre-configured compliance templates.">
+    <div class="vbg" style="background:var(--bg);">
+      <div class="glow glow-blue" style="width:500px;height:500px;bottom:-200px;right:-100px;"></div>
+    </div>
+    <div class="vslide-inner" style="text-align:center;">
+      <div class="overline fi">Coverage</div>
+      <h2 class="fi fi-d1">All <span class="g">19 Sectors</span> Covered</h2>
+      <div class="fi fi-d2" style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:28px;max-width:700px;margin-left:auto;margin-right:auto;">
+        <div class="vsector vcard"><span class="emoji">🏦</span>BFSI</div>
+        <div class="vsector vcard"><span class="emoji">🏥</span>Healthcare</div>
+        <div class="vsector vcard"><span class="emoji">📱</span>Telecom</div>
+        <div class="vsector vcard"><span class="emoji">🛡️</span>Insurance</div>
+        <div class="vsector vcard"><span class="emoji">🛒</span>E-Commerce</div>
+        <div class="vsector vcard"><span class="emoji">🏛️</span>Government</div>
+        <div class="vsector vcard"><span class="emoji">🎓</span>Education</div>
+        <div class="vsector vcard"><span class="emoji">💼</span>Employment</div>
+        <div class="vsector vcard"><span class="emoji">👥</span>Social Media</div>
+        <div class="vsector vcard"><span class="emoji">📈</span>Fintech</div>
+        <div class="vsector vcard"><span class="emoji">💳</span>Digital Lending</div>
+        <div class="vsector vcard"><span class="emoji">🏢</span>NBFC</div>
+        <div class="vsector vcard"><span class="emoji">💰</span>Payments</div>
+        <div class="vsector vcard"><span class="emoji">⚡</span>Utilities</div>
+        <div class="vsector vcard"><span class="emoji">🚚</span>Logistics</div>
+        <div class="vsector vcard"><span class="emoji">✈️</span>Travel</div>
+        <div class="vsector vcard"><span class="emoji">📺</span>Media</div>
+        <div class="vsector vcard"><span class="emoji">🏠</span>Real Estate</div>
+        <div class="vsector vcard"><span class="emoji">🌾</span>Agriculture</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 4: Market (1:15 - 1:35) -->
+  <div class="vslide" data-slide="4" data-duration="20000" data-narration="The Indian privacy compliance market is valued at 4.2 billion dollars with 42% CAGR growth. QShield AI targets a 420 million dollar serviceable obtainable market.">
+    <div class="vbg" style="background:#050810;">
+      <div class="glow glow-blue" style="width:700px;height:700px;top:-300px;left:50%;transform:translateX(-50%);"></div>
+    </div>
+    <div class="vslide-inner" style="text-align:center;">
+      <div class="overline fi">Market Opportunity</div>
+      <h2 class="fi fi-d1"><span class="g">Massive</span> Addressable Market</h2>
+      <div class="grid-3 fi fi-d2" style="margin-top:32px;">
+        <div class="vcard" style="padding:28px;"><div class="num g" style="font-family:'Outfit';font-size:38px;font-weight:900;">$4.2B</div><div style="font-size:14px;font-weight:600;margin-top:4px;">TAM</div><div style="font-size:11px;color:var(--text-3);margin-top:6px;">India Privacy & Compliance Market 2028</div></div>
+        <div class="vcard" style="padding:28px;"><div class="num g" style="font-family:'Outfit';font-size:38px;font-weight:900;">$1.8B</div><div style="font-size:14px;font-weight:600;margin-top:4px;">SAM</div><div style="font-size:11px;color:var(--text-3);margin-top:6px;">Enterprise DPDP Solutions</div></div>
+        <div class="vcard" style="padding:28px;"><div class="num g" style="font-family:'Outfit';font-size:38px;font-weight:900;">$420M</div><div style="font-size:14px;font-weight:600;margin-top:4px;">SOM</div><div style="font-size:11px;color:var(--text-3);margin-top:6px;">AI-Powered GRC + Consent</div></div>
+      </div>
+      <div class="fi fi-d3" style="margin-top:24px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+        <span class="badge">📈 42% CAGR</span>
+        <span class="badge">🏢 500K+ Regulated Entities</span>
+        <span class="badge">💰 ₹250Cr Penalty Drives Adoption</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 5: Pricing (1:35 - 1:50) -->
+  <div class="vslide" data-slide="5" data-duration="15000" data-narration="Flexible pricing from 49,999 rupees per year for startups, to 2,99,999 for enterprise, with custom government plans.">
+    <div class="vbg" style="background:var(--bg);">
+      <div class="glow glow-purple" style="width:500px;height:500px;top:-200px;right:-100px;"></div>
+    </div>
+    <div class="vslide-inner" style="text-align:center;">
+      <div class="overline fi">Pricing</div>
+      <h2 class="fi fi-d1">Flexible <span class="g">Plans</span></h2>
+      <div class="grid-3 fi fi-d2" style="margin-top:28px;">
+        <div class="vprice vcard"><h3>Starter</h3><div class="price g" style="font-family:'Outfit';font-size:28px;font-weight:900;">₹49,999<small style="font-size:12px;color:var(--text-3);">/yr</small></div><ul><li>3 sectors</li><li>5K records/mo</li><li>Email support</li></ul></div>
+        <div class="vprice feat vcard"><h3>Enterprise</h3><div class="price g" style="font-family:'Outfit';font-size:28px;font-weight:900;">₹2,99,999<small style="font-size:12px;color:var(--text-3);">/yr</small></div><ul><li>19 sectors</li><li>RAG AI + Voice</li><li>SLA support</li></ul></div>
+        <div class="vprice vcard"><h3>Government</h3><div class="price g" style="font-family:'Outfit';font-size:28px;font-weight:900;">Custom</div><ul><li>National-scale</li><li>Air-gapped</li><li>24/7 NOC</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 6: CTA (1:50 - 2:10) -->
+  <div class="vslide" data-slide="6" data-duration="20000" data-narration="Ready for 100% DPDP compliance? Request a demo today at qshield.ai. Thank you for watching.">
+    <div class="vbg" style="background:linear-gradient(135deg,#0a0e1a,#1e3a8a 50%,#5b21b6);">
+      <div class="glow glow-blue" style="width:800px;height:800px;top:-300px;left:50%;transform:translateX(-50%);"></div>
+      <div class="particles" id="particles6"></div>
+    </div>
+    <div class="vslide-inner" style="text-align:center;">
+      <div class="fi"><img src="logo.png" style="height:70px;border-radius:14px;" /></div>
+      <h1 class="fi fi-d1" style="margin-top:16px;">Ready for <span class="g">100% DPDP</span><br/>Compliance?</h1>
+      <p class="subtitle fi fi-d2">Join India's leading organizations in adopting quantum-safe, AI-powered compliance</p>
+      <div class="fi fi-d3" style="margin-top:32px;">
+        <span class="vcta">🚀 Request Demo</span>
+        <span class="vcta-outline">📞 Contact Sales</span>
+      </div>
+      <div class="fi fi-d4" style="margin-top:36px;font-size:13px;color:var(--text-3);">
+        📧 sales@qshield.ai &nbsp;|&nbsp; 📞 +91 11-4000-0000 &nbsp;|&nbsp; 🌐 www.qshield.ai
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Progress -->
+<div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+
+<!-- Narration -->
+<div class="narration" id="narration"></div>
+
+<!-- Controls -->
+<div class="controls">
+  <button class="ctrl-btn" id="playBtn" onclick="togglePlay()">⏸</button>
+  <span class="ctrl-info" id="timer">0:00 / 2:10</span>
+  <button class="ctrl-btn" onclick="prevSlide()">◂</button>
+  <button class="ctrl-btn" onclick="nextSlide()">▸</button>
+  <button class="ctrl-btn" onclick="toggleFS()">⛶</button>
+</div>
+
+<script>
+  const slides = document.querySelectorAll('.vslide');
+  const total = slides.length;
+  const progressBar = document.getElementById('progressBar');
+  const narrationEl = document.getElementById('narration');
+  const timerEl = document.getElementById('timer');
+  const playBtn = document.getElementById('playBtn');
+
+  let current = 0;
+  let playing = true;
+  let slideTimer = null;
+  let slideStart = 0;
+  let slideElapsed = 0;
+  let totalDuration = 0;
+  let elapsed = 0;
+
+  // Calculate total duration
+  slides.forEach(s => { totalDuration += parseInt(s.dataset.duration); });
+
+  // Create particles
+  function createParticles(containerId) {
+    const c = document.getElementById(containerId);
+    if (!c) return;
+    for (let i = 0; i < 30; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      p.style.left = Math.random() * 100 + '%';
+      p.style.top = (Math.random() * 100 + 100) + '%';
+      p.style.animationDelay = Math.random() * 8 + 's';
+      p.style.animationDuration = (5 + Math.random() * 5) + 's';
+      c.appendChild(p);
+    }
+  }
+  createParticles('particles0');
+  createParticles('particles6');
+
+  function showSlide(n) {
+    slides[current].classList.remove('active');
+    current = n;
+    slides[current].classList.add('active');
+    narrationEl.textContent = slides[current].dataset.narration || '';
+
+    // Animate elements
+    const items = slides[current].querySelectorAll('.fi, .vcard');
+    items.forEach((el, i) => {
+      el.classList.remove('show');
+      setTimeout(() => el.classList.add('show'), 100 + i * 120);
+    });
+
+    slideElapsed = 0;
+    if (playing) startSlideTimer();
+  }
+
+  function startSlideTimer() {
+    clearInterval(slideTimer);
+    const dur = parseInt(slides[current].dataset.duration);
+    slideStart = Date.now() - slideElapsed;
+
+    slideTimer = setInterval(() => {
+      slideElapsed = Date.now() - slideStart;
+      updateProgress();
+
+      if (slideElapsed >= dur) {
+        clearInterval(slideTimer);
+        if (current < total - 1) {
+          showSlide(current + 1);
+        } else {
+          playing = false;
+          playBtn.textContent = '▶';
+        }
+      }
+    }, 50);
+  }
+
+  function updateProgress() {
+    let pre = 0;
+    for (let i = 0; i < current; i++) pre += parseInt(slides[i].dataset.duration);
+    elapsed = pre + slideElapsed;
+    progressBar.style.width = (elapsed / totalDuration * 100) + '%';
+
+    const elapsed_s = Math.floor(elapsed / 1000);
+    const total_s = Math.floor(totalDuration / 1000);
+    timerEl.textContent = formatTime(elapsed_s) + ' / ' + formatTime(total_s);
+  }
+
+  function formatTime(s) { return Math.floor(s / 60) + ':' + (s % 60 < 10 ? '0' : '') + (s % 60); }
+
+  function togglePlay() {
+    playing = !playing;
+    playBtn.textContent = playing ? '⏸' : '▶';
+    if (playing) {
+      if (current === total - 1 && slideElapsed >= parseInt(slides[current].dataset.duration)) {
+        showSlide(0);
+      } else {
+        startSlideTimer();
+      }
+    } else {
+      clearInterval(slideTimer);
+    }
+  }
+
+  function nextSlide() { if (current < total - 1) showSlide(current + 1); }
+  function prevSlide() { if (current > 0) showSlide(current - 1); }
+
+  function toggleFS() {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+    else document.exitFullscreen();
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') nextSlide();
+    if (e.key === 'ArrowLeft') prevSlide();
+    if (e.key === ' ') { e.preventDefault(); togglePlay(); }
+    if (e.key === 'f' || e.key === 'F') toggleFS();
+  });
+
+  // Start
+  showSlide(0);
+</script>
+
+</body>
+</html>

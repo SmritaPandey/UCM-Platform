@@ -1,0 +1,32 @@
+server:
+  port: 0
+
+spring:
+  application:
+    name: ucm-backend-test
+  datasource:
+    url: jdbc:sqlite::memory:
+    driver-class-name: org.sqlite.JDBC
+  jpa:
+    database-platform: org.hibernate.community.dialect.SQLiteDialect
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+  sql:
+    init:
+      mode: never
+
+ucm:
+  voice:
+    storage-path: ./test-data/voice
+    max-duration-seconds: 300
+    supported-formats: wav,mp3
+  native:
+    library-path: ./ucm-native/build
+  languages:
+    default: en
+    supported: en,hi
+
+logging:
+  level:
+    com.ucm: WARN

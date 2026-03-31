@@ -1,0 +1,42 @@
+server:
+  port: 9090
+
+spring:
+  application:
+    name: ucm-backend
+  datasource:
+    url: jdbc:sqlite:./ucm-data/ucm.db
+    driver-class-name: org.sqlite.JDBC
+  jpa:
+    database-platform: org.hibernate.community.dialect.SQLiteDialect
+    hibernate:
+      ddl-auto: none
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+      data-locations: classpath:data.sql
+
+ucm:
+  voice:
+    storage-path: ./ucm-data/voice-recordings
+    max-duration-seconds: 300
+    supported-formats: wav,mp3,ogg,webm
+  native:
+    library-path: ./ucm-native/build
+  languages:
+    default: en
+    supported: en,hi,bn,te,mr,ta,gu,ur,kn,ml,or,pa,as,mai,sat,ks,ne,sd,kok,doi,mni,bo
+
+logging:
+  level:
+    com.ucm: DEBUG
+    org.springframework.web: INFO
